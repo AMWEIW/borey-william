@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
 import { NAV_LINKS } from '../data/site';
-import { BrandMark } from './BrandMark';
 
 interface NavbarProps {
   onNavigate: (to: string) => void;
@@ -51,7 +50,6 @@ export function Navbar({ onNavigate }: NavbarProps) {
             onClick={(e) => handleLinkClick(e, '#top')}
           >
             <span className="logo">
-              <BrandMark />
               <span className="logo-name">Borey Williams</span>
             </span>
           </a>
