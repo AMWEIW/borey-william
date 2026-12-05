@@ -1,0 +1,1066 @@
+import type { HeroVariantKey } from '../utils/attribution';
+
+export interface GalleryImage {
+  src: string;
+  thumbSrc: string;
+  alt: string;
+  width: number;
+  height: number;
+  thumbWidth: number;
+  thumbHeight: number;
+}
+
+export interface GalleryTabData {
+  id: string;
+  label: string;
+  images?: GalleryImage[];
+  placeholder?: string;
+}
+
+export interface VillaData {
+  id: 'legacy' | 'sky' | 'oasis' | 'california';
+  name: string;
+  descriptor: string;
+  builtArea: string;
+  lotSize: string;
+  lotDimensions: string;
+  bedrooms: number;
+  bathrooms: number;
+  price: string;
+  cardImage: {
+    src: string;
+    alt: string;
+    width: number;
+    height: number;
+  };
+  walkthrough: {
+    embedUrl: string;
+    title: string;
+    posterSrc: string;
+    posterWidth: number;
+    posterHeight: number;
+  };
+  tabs: GalleryTabData[];
+  todoDescription: string;
+  todoSpecs: string;
+}
+
+export const VILLAS: VillaData[] = [
+  {
+    id: 'legacy',
+    name: 'Legacy Villa',
+    descriptor: 'Clean-lined, timeless, and refined.',
+    builtArea: '224 m²',
+    lotSize: '300 m²',
+    lotDimensions: '(15 x 20 m)',
+    bedrooms: 4,
+    bathrooms: 5,
+    price: '$224,000',
+    cardImage: {
+      src: '/_astro/legacy-villa-card.webp',
+      alt: 'Legacy Villa exterior, photo 1',
+      width: 1200,
+      height: 830,
+    },
+    walkthrough: {
+      embedUrl:
+        'https://www.youtube-nocookie.com/embed/c-EOyijWOEQ?autoplay=1&rel=0&modestbranding=1&playsinline=1',
+      title: 'Legacy Villa walkthrough',
+      posterSrc: '/_astro/legacy-villa-interior-01.webp',
+      posterWidth: 1600,
+      posterHeight: 1332,
+    },
+    tabs: [
+      {
+        id: 'exterior',
+        label: 'Exterior',
+        images: [
+          {
+            src: '/_astro/legacy-villa-exterior-01.webp',
+            thumbSrc: '/_astro/legacy-villa-exterior-01-thumb.webp',
+            alt: 'Legacy Villa exterior, photo 1',
+            width: 1400,
+            height: 969,
+            thumbWidth: 240,
+            thumbHeight: 166,
+          },
+          {
+            src: '/_astro/legacy-villa-exterior-02.webp',
+            thumbSrc: '/_astro/legacy-villa-exterior-02-thumb.webp',
+            alt: 'Legacy Villa exterior, photo 2',
+            width: 1400,
+            height: 927,
+            thumbWidth: 240,
+            thumbHeight: 159,
+          },
+          {
+            src: '/_astro/legacy-villa-exterior-03.webp',
+            thumbSrc: '/_astro/legacy-villa-exterior-03-thumb.webp',
+            alt: 'Legacy Villa exterior, photo 3',
+            width: 1400,
+            height: 1328,
+            thumbWidth: 240,
+            thumbHeight: 228,
+          },
+          {
+            src: '/_astro/legacy-villa-exterior-04.webp',
+            thumbSrc: '/_astro/legacy-villa-exterior-04-thumb.webp',
+            alt: 'Legacy Villa exterior, photo 4',
+            width: 1400,
+            height: 1046,
+            thumbWidth: 240,
+            thumbHeight: 179,
+          },
+        ],
+      },
+      {
+        id: 'interior',
+        label: 'Interior',
+        images: [
+          {
+            src: '/_astro/legacy-villa-interior-01.webp',
+            thumbSrc: '/_astro/legacy-villa-interior-01-thumb.webp',
+            alt: 'Legacy Villa interior, photo 1',
+            width: 1400,
+            height: 1166,
+            thumbWidth: 240,
+            thumbHeight: 200,
+          },
+          {
+            src: '/_astro/legacy-villa-interior-02.webp',
+            thumbSrc: '/_astro/legacy-villa-interior-02-thumb.webp',
+            alt: 'Legacy Villa interior, photo 2',
+            width: 1400,
+            height: 933,
+            thumbWidth: 240,
+            thumbHeight: 160,
+          },
+          {
+            src: '/_astro/legacy-villa-interior-03.webp',
+            thumbSrc: '/_astro/legacy-villa-interior-03-thumb.webp',
+            alt: 'Legacy Villa interior, photo 3',
+            width: 1400,
+            height: 933,
+            thumbWidth: 240,
+            thumbHeight: 160,
+          },
+          {
+            src: '/_astro/legacy-villa-interior-04.webp',
+            thumbSrc: '/_astro/legacy-villa-interior-04-thumb.webp',
+            alt: 'Legacy Villa interior, photo 4',
+            width: 1400,
+            height: 2104,
+            thumbWidth: 240,
+            thumbHeight: 361,
+          },
+          {
+            src: '/_astro/legacy-villa-interior-05.webp',
+            thumbSrc: '/_astro/legacy-villa-interior-05-thumb.webp',
+            alt: 'Legacy Villa interior, photo 5',
+            width: 1400,
+            height: 652,
+            thumbWidth: 240,
+            thumbHeight: 112,
+          },
+          {
+            src: '/_astro/legacy-villa-interior-06.webp',
+            thumbSrc: '/_astro/legacy-villa-interior-06-thumb.webp',
+            alt: 'Legacy Villa interior, photo 6',
+            width: 1400,
+            height: 1773,
+            thumbWidth: 240,
+            thumbHeight: 304,
+          },
+          {
+            src: '/_astro/legacy-villa-interior-07.webp',
+            thumbSrc: '/_astro/legacy-villa-interior-07-thumb.webp',
+            alt: 'Legacy Villa interior, photo 7',
+            width: 1400,
+            height: 933,
+            thumbWidth: 240,
+            thumbHeight: 160,
+          },
+          {
+            src: '/_astro/legacy-villa-interior-08.webp',
+            thumbSrc: '/_astro/legacy-villa-interior-08-thumb.webp',
+            alt: 'Legacy Villa interior, photo 8',
+            width: 1400,
+            height: 2039,
+            thumbWidth: 240,
+            thumbHeight: 350,
+          },
+          {
+            src: '/_astro/legacy-villa-interior-09.webp',
+            thumbSrc: '/_astro/legacy-villa-interior-09-thumb.webp',
+            alt: 'Legacy Villa interior, photo 9',
+            width: 1400,
+            height: 1780,
+            thumbWidth: 240,
+            thumbHeight: 305,
+          },
+        ],
+      },
+      {
+        id: 'plans',
+        label: 'Floor Plans',
+        placeholder: 'src/assets/media/villas/legacy/plans/01.jpg',
+      },
+    ],
+    todoDescription:
+      'TODO(BW): 2 to 3 sentence description of the Legacy Villa (under 40 words).',
+    todoSpecs: 'TODO(BW): key spec list for the Legacy Villa.',
+  },
+  {
+    id: 'sky',
+    name: 'Sky Villa',
+    descriptor: 'Contemporary architecture with double-height glazing.',
+    builtArea: '246 m²',
+    lotSize: '200 m²',
+    lotDimensions: '(10 x 20 m)',
+    bedrooms: 3,
+    bathrooms: 4,
+    price: '$246,000',
+    cardImage: {
+      src: '/_astro/sky-villa-exterior-01.webp',
+      alt: 'Sky Villa exterior, photo 1',
+      width: 1200,
+      height: 889,
+    },
+    walkthrough: {
+      embedUrl:
+        'https://www.youtube-nocookie.com/embed/9Kxf-wyt5oI?autoplay=1&rel=0&modestbranding=1&playsinline=1',
+      title: 'Sky Villa walkthrough',
+      posterSrc: '/_astro/sky-villa-walkthrough-poster.webp',
+      posterWidth: 1600,
+      posterHeight: 1022,
+    },
+    tabs: [
+      {
+        id: 'exterior',
+        label: 'Exterior',
+        images: [
+          {
+            src: '/_astro/sky-villa-exterior-01.webp',
+            thumbSrc: '/_astro/sky-villa-exterior-01-thumb.webp',
+            alt: 'Sky Villa exterior, photo 1',
+            width: 1400,
+            height: 1037,
+            thumbWidth: 240,
+            thumbHeight: 178,
+          },
+          {
+            src: '/_astro/sky-villa-exterior-02.webp',
+            thumbSrc: '/_astro/sky-villa-exterior-02-thumb.webp',
+            alt: 'Sky Villa exterior, photo 2',
+            width: 1400,
+            height: 959,
+            thumbWidth: 240,
+            thumbHeight: 164,
+          },
+          {
+            src: '/_astro/sky-villa-exterior-03.webp',
+            thumbSrc: '/_astro/sky-villa-exterior-03-thumb.webp',
+            alt: 'Sky Villa exterior, photo 3',
+            width: 1400,
+            height: 1074,
+            thumbWidth: 240,
+            thumbHeight: 184,
+          },
+          {
+            src: '/_astro/sky-villa-exterior-04.webp',
+            thumbSrc: '/_astro/sky-villa-exterior-04-thumb.webp',
+            alt: 'Sky Villa exterior, photo 4',
+            width: 1400,
+            height: 842,
+            thumbWidth: 240,
+            thumbHeight: 144,
+          },
+        ],
+      },
+      {
+        id: 'interior',
+        label: 'Interior',
+        images: [
+          {
+            src: '/_astro/sky-villa-interior-01.webp',
+            thumbSrc: '/_astro/sky-villa-interior-01-thumb.webp',
+            alt: 'Sky Villa interior, photo 1',
+            width: 1400,
+            height: 894,
+            thumbWidth: 240,
+            thumbHeight: 153,
+          },
+          {
+            src: '/_astro/sky-villa-interior-02.webp',
+            thumbSrc: '/_astro/sky-villa-interior-02-thumb.webp',
+            alt: 'Sky Villa interior, photo 2',
+            width: 1400,
+            height: 931,
+            thumbWidth: 240,
+            thumbHeight: 160,
+          },
+          {
+            src: '/_astro/sky-villa-interior-03.webp',
+            thumbSrc: '/_astro/sky-villa-interior-03-thumb.webp',
+            alt: 'Sky Villa interior, photo 3',
+            width: 1400,
+            height: 1070,
+            thumbWidth: 240,
+            thumbHeight: 183,
+          },
+          {
+            src: '/_astro/sky-villa-interior-04.webp',
+            thumbSrc: '/_astro/sky-villa-interior-04-thumb.webp',
+            alt: 'Sky Villa interior, photo 4',
+            width: 1400,
+            height: 899,
+            thumbWidth: 240,
+            thumbHeight: 154,
+          },
+          {
+            src: '/_astro/sky-villa-interior-05.webp',
+            thumbSrc: '/_astro/sky-villa-interior-05-thumb.webp',
+            alt: 'Sky Villa interior, photo 5',
+            width: 1400,
+            height: 998,
+            thumbWidth: 240,
+            thumbHeight: 171,
+          },
+          {
+            src: '/_astro/sky-villa-interior-06.webp',
+            thumbSrc: '/_astro/sky-villa-interior-06-thumb.webp',
+            alt: 'Sky Villa interior, photo 6',
+            width: 1400,
+            height: 933,
+            thumbWidth: 240,
+            thumbHeight: 160,
+          },
+          {
+            src: '/_astro/sky-villa-interior-07.webp',
+            thumbSrc: '/_astro/sky-villa-interior-07-thumb.webp',
+            alt: 'Sky Villa interior, photo 7',
+            width: 1400,
+            height: 905,
+            thumbWidth: 240,
+            thumbHeight: 155,
+          },
+          {
+            src: '/_astro/sky-villa-interior-08.webp',
+            thumbSrc: '/_astro/sky-villa-interior-08-thumb.webp',
+            alt: 'Sky Villa interior, photo 8',
+            width: 1400,
+            height: 1056,
+            thumbWidth: 240,
+            thumbHeight: 181,
+          },
+          {
+            src: '/_astro/sky-villa-interior-09.webp',
+            thumbSrc: '/_astro/sky-villa-interior-09-thumb.webp',
+            alt: 'Sky Villa interior, photo 9',
+            width: 1400,
+            height: 986,
+            thumbWidth: 240,
+            thumbHeight: 169,
+          },
+          {
+            src: '/_astro/sky-villa-interior-10.webp',
+            thumbSrc: '/_astro/sky-villa-interior-10-thumb.webp',
+            alt: 'Sky Villa interior, photo 10',
+            width: 1400,
+            height: 1009,
+            thumbWidth: 240,
+            thumbHeight: 173,
+          },
+        ],
+      },
+      {
+        id: 'plans',
+        label: 'Floor Plans',
+        placeholder: 'src/assets/media/villas/sky/plans/01.jpg',
+      },
+    ],
+    todoDescription:
+      'TODO(BW): 2 to 3 sentence description of the Sky Villa (under 40 words).',
+    todoSpecs: 'TODO(BW): key spec list for the Sky Villa.',
+  },
+  {
+    id: 'oasis',
+    name: 'Oasis Villa',
+    descriptor: 'A signature uplit facade with premium finishes.',
+    builtArea: '418 m²',
+    lotSize: '400 m²',
+    lotDimensions: '(20 x 20 m)',
+    bedrooms: 4,
+    bathrooms: 4,
+    price: '$418,000',
+    cardImage: {
+      src: '/_astro/oasis-villa-exterior-01.webp',
+      alt: 'Oasis Villa exterior, photo 1',
+      width: 1200,
+      height: 787,
+    },
+    walkthrough: {
+      embedUrl:
+        'https://www.youtube-nocookie.com/embed/JUgZHShPi1o?autoplay=1&rel=0&modestbranding=1&playsinline=1',
+      title: 'Oasis Villa walkthrough',
+      posterSrc: '/_astro/oasis-villa-interior-01.webp',
+      posterWidth: 1600,
+      posterHeight: 1066,
+    },
+    tabs: [
+      {
+        id: 'exterior',
+        label: 'Exterior',
+        images: [
+          {
+            src: '/_astro/oasis-villa-exterior-01.webp',
+            thumbSrc: '/_astro/oasis-villa-exterior-01-thumb.webp',
+            alt: 'Oasis Villa exterior, photo 1',
+            width: 1400,
+            height: 918,
+            thumbWidth: 240,
+            thumbHeight: 157,
+          },
+          {
+            src: '/_astro/oasis-villa-exterior-02.webp',
+            thumbSrc: '/_astro/oasis-villa-exterior-02-thumb.webp',
+            alt: 'Oasis Villa exterior, photo 2',
+            width: 1400,
+            height: 953,
+            thumbWidth: 240,
+            thumbHeight: 163,
+          },
+          {
+            src: '/_astro/oasis-villa-exterior-03.webp',
+            thumbSrc: '/_astro/oasis-villa-exterior-03-thumb.webp',
+            alt: 'Oasis Villa exterior, photo 3',
+            width: 1400,
+            height: 1042,
+            thumbWidth: 240,
+            thumbHeight: 179,
+          },
+          {
+            src: '/_astro/oasis-villa-exterior-04.webp',
+            thumbSrc: '/_astro/oasis-villa-exterior-04-thumb.webp',
+            alt: 'Oasis Villa exterior, photo 4',
+            width: 1400,
+            height: 956,
+            thumbWidth: 240,
+            thumbHeight: 164,
+          },
+          {
+            src: '/_astro/oasis-villa-exterior-05.webp',
+            thumbSrc: '/_astro/oasis-villa-exterior-05-thumb.webp',
+            alt: 'Oasis Villa exterior, photo 5',
+            width: 1400,
+            height: 914,
+            thumbWidth: 240,
+            thumbHeight: 157,
+          },
+          {
+            src: '/_astro/oasis-villa-exterior-06.webp',
+            thumbSrc: '/_astro/oasis-villa-exterior-06-thumb.webp',
+            alt: 'Oasis Villa exterior, photo 6',
+            width: 1400,
+            height: 753,
+            thumbWidth: 240,
+            thumbHeight: 129,
+          },
+          {
+            src: '/_astro/oasis-villa-exterior-07.webp',
+            thumbSrc: '/_astro/oasis-villa-exterior-07-thumb.webp',
+            alt: 'Oasis Villa exterior, photo 7',
+            width: 1400,
+            height: 922,
+            thumbWidth: 240,
+            thumbHeight: 158,
+          },
+        ],
+      },
+      {
+        id: 'interior',
+        label: 'Interior',
+        images: [
+          {
+            src: '/_astro/oasis-villa-interior-01.webp',
+            thumbSrc: '/_astro/oasis-villa-interior-01-thumb.webp',
+            alt: 'Oasis Villa interior, photo 1',
+            width: 1400,
+            height: 933,
+            thumbWidth: 240,
+            thumbHeight: 160,
+          },
+          {
+            src: '/_astro/oasis-villa-interior-02.webp',
+            thumbSrc: '/_astro/oasis-villa-interior-02-thumb.webp',
+            alt: 'Oasis Villa interior, photo 2',
+            width: 1400,
+            height: 883,
+            thumbWidth: 240,
+            thumbHeight: 151,
+          },
+          {
+            src: '/_astro/oasis-villa-interior-03.webp',
+            thumbSrc: '/_astro/oasis-villa-interior-03-thumb.webp',
+            alt: 'Oasis Villa interior, photo 3',
+            width: 1400,
+            height: 848,
+            thumbWidth: 240,
+            thumbHeight: 145,
+          },
+          {
+            src: '/_astro/oasis-villa-interior-04.webp',
+            thumbSrc: '/_astro/oasis-villa-interior-04-thumb.webp',
+            alt: 'Oasis Villa interior, photo 4',
+            width: 1400,
+            height: 953,
+            thumbWidth: 240,
+            thumbHeight: 163,
+          },
+          {
+            src: '/_astro/oasis-villa-interior-05.webp',
+            thumbSrc: '/_astro/oasis-villa-interior-05-thumb.webp',
+            alt: 'Oasis Villa interior, photo 5',
+            width: 1400,
+            height: 933,
+            thumbWidth: 240,
+            thumbHeight: 160,
+          },
+          {
+            src: '/_astro/oasis-villa-interior-06.webp',
+            thumbSrc: '/_astro/oasis-villa-interior-06-thumb.webp',
+            alt: 'Oasis Villa interior, photo 6',
+            width: 1400,
+            height: 996,
+            thumbWidth: 240,
+            thumbHeight: 171,
+          },
+          {
+            src: '/_astro/oasis-villa-interior-07.webp',
+            thumbSrc: '/_astro/oasis-villa-interior-07-thumb.webp',
+            alt: 'Oasis Villa interior, photo 7',
+            width: 1400,
+            height: 973,
+            thumbWidth: 240,
+            thumbHeight: 167,
+          },
+        ],
+      },
+      {
+        id: 'plans',
+        label: 'Floor Plans',
+        placeholder: 'src/assets/media/villas/oasis/plans/01.jpg',
+      },
+    ],
+    todoDescription:
+      'TODO(BW): 2 to 3 sentence description of the Oasis Villa (under 40 words).',
+    todoSpecs: 'TODO(BW): key spec list for the Oasis Villa.',
+  },
+  {
+    id: 'california',
+    name: 'California Villa',
+    descriptor:
+      'Resort-style living with a private pool. The largest in the collection.',
+    builtArea: '598 m²',
+    lotSize: '600 m²',
+    lotDimensions: '(20 x 30 m)',
+    bedrooms: 4,
+    bathrooms: 5,
+    price: '$750,000',
+    cardImage: {
+      src: '/_astro/california-villa-exterior-01.webp',
+      alt: 'California Villa exterior, photo 1',
+      width: 1200,
+      height: 701,
+    },
+    walkthrough: {
+      embedUrl:
+        'https://www.youtube-nocookie.com/embed/h6vs3Rybf50?autoplay=1&rel=0&modestbranding=1&playsinline=1&start=14',
+      title: 'California Villa walkthrough',
+      posterSrc: '/_astro/california-villa-interior-01.webp',
+      posterWidth: 1600,
+      posterHeight: 1066,
+    },
+    tabs: [
+      {
+        id: 'exterior',
+        label: 'Exterior',
+        images: [
+          {
+            src: '/_astro/california-villa-exterior-01.webp',
+            thumbSrc: '/_astro/california-villa-exterior-01-thumb.webp',
+            alt: 'California Villa exterior, photo 1',
+            width: 1400,
+            height: 818,
+            thumbWidth: 240,
+            thumbHeight: 140,
+          },
+          {
+            src: '/_astro/california-villa-exterior-02.webp',
+            thumbSrc: '/_astro/california-villa-exterior-02-thumb.webp',
+            alt: 'California Villa exterior, photo 2',
+            width: 1400,
+            height: 933,
+            thumbWidth: 240,
+            thumbHeight: 160,
+          },
+          {
+            src: '/_astro/california-villa-exterior-03.webp',
+            thumbSrc: '/_astro/california-villa-exterior-03-thumb.webp',
+            alt: 'California Villa exterior, photo 3',
+            width: 1400,
+            height: 890,
+            thumbWidth: 240,
+            thumbHeight: 153,
+          },
+          {
+            src: '/_astro/california-villa-exterior-04.webp',
+            thumbSrc: '/_astro/california-villa-exterior-04-thumb.webp',
+            alt: 'California Villa exterior, photo 4',
+            width: 1400,
+            height: 1211,
+            thumbWidth: 240,
+            thumbHeight: 208,
+          },
+          {
+            src: '/_astro/california-villa-exterior-05.webp',
+            thumbSrc: '/_astro/california-villa-exterior-05-thumb.webp',
+            alt: 'California Villa exterior, photo 5',
+            width: 1400,
+            height: 914,
+            thumbWidth: 240,
+            thumbHeight: 157,
+          },
+          {
+            src: '/_astro/california-villa-exterior-06.webp',
+            thumbSrc: '/_astro/california-villa-exterior-06-thumb.webp',
+            alt: 'California Villa exterior, photo 6',
+            width: 1400,
+            height: 933,
+            thumbWidth: 240,
+            thumbHeight: 160,
+          },
+          {
+            src: '/_astro/california-villa-exterior-07.webp',
+            thumbSrc: '/_astro/california-villa-exterior-07-thumb.webp',
+            alt: 'California Villa exterior, photo 7',
+            width: 1400,
+            height: 793,
+            thumbWidth: 240,
+            thumbHeight: 136,
+          },
+          {
+            src: '/_astro/california-villa-exterior-08.webp',
+            thumbSrc: '/_astro/california-villa-exterior-08-thumb.webp',
+            alt: 'California Villa exterior, photo 8',
+            width: 1400,
+            height: 884,
+            thumbWidth: 240,
+            thumbHeight: 152,
+          },
+        ],
+      },
+      {
+        id: 'interior',
+        label: 'Interior',
+        images: [
+          {
+            src: '/_astro/california-villa-interior-01.webp',
+            thumbSrc: '/_astro/california-villa-interior-01-thumb.webp',
+            alt: 'California Villa interior, photo 1',
+            width: 1400,
+            height: 933,
+            thumbWidth: 240,
+            thumbHeight: 160,
+          },
+          {
+            src: '/_astro/california-villa-interior-02.webp',
+            thumbSrc: '/_astro/california-villa-interior-02-thumb.webp',
+            alt: 'California Villa interior, photo 2',
+            width: 1400,
+            height: 888,
+            thumbWidth: 240,
+            thumbHeight: 152,
+          },
+          {
+            src: '/_astro/california-villa-interior-03.webp',
+            thumbSrc: '/_astro/california-villa-interior-03-thumb.webp',
+            alt: 'California Villa interior, photo 3',
+            width: 1400,
+            height: 933,
+            thumbWidth: 240,
+            thumbHeight: 160,
+          },
+          {
+            src: '/_astro/california-villa-interior-04.webp',
+            thumbSrc: '/_astro/california-villa-interior-04-thumb.webp',
+            alt: 'California Villa interior, photo 4',
+            width: 1400,
+            height: 921,
+            thumbWidth: 240,
+            thumbHeight: 158,
+          },
+          {
+            src: '/_astro/california-villa-interior-05.webp',
+            thumbSrc: '/_astro/california-villa-interior-05-thumb.webp',
+            alt: 'California Villa interior, photo 5',
+            width: 1400,
+            height: 954,
+            thumbWidth: 240,
+            thumbHeight: 164,
+          },
+          {
+            src: '/_astro/california-villa-interior-06.webp',
+            thumbSrc: '/_astro/california-villa-interior-06-thumb.webp',
+            alt: 'California Villa interior, photo 6',
+            width: 1400,
+            height: 933,
+            thumbWidth: 240,
+            thumbHeight: 160,
+          },
+          {
+            src: '/_astro/california-villa-interior-07.webp',
+            thumbSrc: '/_astro/california-villa-interior-07-thumb.webp',
+            alt: 'California Villa interior, photo 7',
+            width: 1400,
+            height: 1017,
+            thumbWidth: 240,
+            thumbHeight: 174,
+          },
+          {
+            src: '/_astro/california-villa-interior-08.webp',
+            thumbSrc: '/_astro/california-villa-interior-08-thumb.webp',
+            alt: 'California Villa interior, photo 8',
+            width: 1400,
+            height: 933,
+            thumbWidth: 240,
+            thumbHeight: 160,
+          },
+          {
+            src: '/_astro/california-villa-interior-09.webp',
+            thumbSrc: '/_astro/california-villa-interior-09-thumb.webp',
+            alt: 'California Villa interior, photo 9',
+            width: 1400,
+            height: 933,
+            thumbWidth: 240,
+            thumbHeight: 160,
+          },
+          {
+            src: '/_astro/california-villa-interior-10.webp',
+            thumbSrc: '/_astro/california-villa-interior-10-thumb.webp',
+            alt: 'California Villa interior, photo 10',
+            width: 1400,
+            height: 927,
+            thumbWidth: 240,
+            thumbHeight: 159,
+          },
+          {
+            src: '/_astro/california-villa-interior-11.webp',
+            thumbSrc: '/_astro/california-villa-interior-11-thumb.webp',
+            alt: 'California Villa interior, photo 11',
+            width: 1400,
+            height: 2142,
+            thumbWidth: 240,
+            thumbHeight: 367,
+          },
+        ],
+      },
+      {
+        id: 'plans',
+        label: 'Floor Plans',
+        placeholder: 'src/assets/media/villas/california/plans/01.jpg',
+      },
+    ],
+    todoDescription:
+      'TODO(BW): 2 to 3 sentence description of the California Villa (under 40 words).',
+    todoSpecs: 'TODO(BW): key spec list for the California Villa.',
+  },
+];
+
+export const HERO_VARIANTS: Record<
+  HeroVariantKey,
+  {
+    headline: string;
+    subline: string;
+    posterSrc: string;
+    posterAlt: string;
+    width: number;
+    height: number;
+  }
+> = {
+  a: {
+    headline: 'American design, built in Phnom Penh.',
+    subline:
+      'Four villa designs in a finished, gated community, each one tailored to you.',
+    posterSrc: '/_astro/hero-variant-a.webp',
+    posterAlt:
+      'Oasis Villa exterior on a planted street at Borey Williams, Phnom Penh',
+    width: 2000,
+    height: 1312,
+  },
+  b: {
+    headline: 'The home you would have built back home.',
+    subline:
+      'American-style architecture, floor plans, and finishes, in a gated community in Phnom Penh, Cambodia.',
+    posterSrc: '/_astro/hero-variant-b.webp',
+    posterAlt: 'Sky Villa exterior at dusk at Borey Williams, Phnom Penh',
+    width: 2400,
+    height: 1777,
+  },
+  c: {
+    headline: 'You were looking at Bali and Portugal. Look at this first.',
+    subline:
+      'American-style villas in a finished, gated community in Phnom Penh, Cambodia.',
+    posterSrc: '/_astro/hero-variant-c.webp',
+    posterAlt:
+      'The Borey Williams community in Phnom Penh at sunset, seen from the air',
+    width: 2048,
+    height: 1365,
+  },
+};
+
+export const COMMUNITY_TABS: GalleryTabData[] = [
+  {
+    id: 'streets',
+    label: 'Streets',
+    images: [
+      {
+        src: '/_astro/community-streets-01.webp',
+        thumbSrc: '/_astro/community-streets-01-thumb.webp',
+        alt: 'A completed Borey Williams villa from the air, with its driveway, lawn, and neighbouring homes',
+        width: 1400,
+        height: 933,
+        thumbWidth: 240,
+        thumbHeight: 160,
+      },
+      {
+        src: '/_astro/community-streets-02.webp',
+        thumbSrc: '/_astro/community-streets-02-thumb.webp',
+        alt: 'Homes, gardens, and a shaded terrace inside the Borey Williams community, seen from above',
+        width: 1400,
+        height: 933,
+        thumbWidth: 240,
+        thumbHeight: 160,
+      },
+      {
+        src: '/_astro/oasis-villa-exterior-06.webp',
+        thumbSrc: '/_astro/oasis-villa-exterior-06-thumb.webp',
+        alt: 'Borey Williams street, photo 3',
+        width: 1400,
+        height: 753,
+        thumbWidth: 240,
+        thumbHeight: 129,
+      },
+      {
+        src: '/_astro/oasis-villa-exterior-07.webp',
+        thumbSrc: '/_astro/oasis-villa-exterior-07-thumb.webp',
+        alt: 'Borey Williams street, photo 4',
+        width: 1400,
+        height: 922,
+        thumbWidth: 240,
+        thumbHeight: 158,
+      },
+      {
+        src: '/_astro/sky-villa-exterior-03.webp',
+        thumbSrc: '/_astro/sky-villa-exterior-03-thumb.webp',
+        alt: 'Borey Williams street, photo 5',
+        width: 1400,
+        height: 1074,
+        thumbWidth: 240,
+        thumbHeight: 184,
+      },
+      {
+        src: '/_astro/california-villa-exterior-08.webp',
+        thumbSrc: '/_astro/california-villa-exterior-08-thumb.webp',
+        alt: 'Borey Williams street, photo 6',
+        width: 1400,
+        height: 884,
+        thumbWidth: 240,
+        thumbHeight: 152,
+      },
+      {
+        src: '/_astro/sky-villa-exterior-04.webp',
+        thumbSrc: '/_astro/sky-villa-exterior-04-thumb.webp',
+        alt: 'Borey Williams street, photo 7',
+        width: 1400,
+        height: 842,
+        thumbWidth: 240,
+        thumbHeight: 144,
+      },
+    ],
+  },
+  {
+    id: 'aerial',
+    label: 'From Above',
+    images: [
+      {
+        src: '/_astro/community-aerial-01.webp',
+        thumbSrc: '/_astro/community-aerial-01-thumb.webp',
+        alt: 'The Borey Williams community from the air, surrounded by green fields on the west side of Phnom Penh',
+        width: 1400,
+        height: 933,
+        thumbWidth: 240,
+        thumbHeight: 160,
+      },
+      {
+        src: '/_astro/community-aerial-02.webp',
+        thumbSrc: '/_astro/community-aerial-02-thumb.webp',
+        alt: 'Looking straight down on the streets and homes of the Borey Williams community',
+        width: 1400,
+        height: 933,
+        thumbWidth: 240,
+        thumbHeight: 160,
+      },
+    ],
+  },
+  {
+    id: 'school',
+    label: 'School',
+    images: [
+      {
+        src: '/_astro/community-school-01.webp',
+        thumbSrc: '/_astro/community-school-01-thumb.webp',
+        alt: 'Students at morning assembly outside the school building at Paññāsāstra International School, Borey Williams Branch',
+        width: 1400,
+        height: 1050,
+        thumbWidth: 240,
+        thumbHeight: 180,
+      },
+      {
+        src: '/_astro/community-school-02.webp',
+        thumbSrc: '/_astro/community-school-02-thumb.webp',
+        alt: 'Children playing on the shaded lawn of the school campus inside the community',
+        width: 1400,
+        height: 1050,
+        thumbWidth: 240,
+        thumbHeight: 180,
+      },
+      {
+        src: '/_astro/community-school-03.webp',
+        thumbSrc: '/_astro/community-school-03-thumb.webp',
+        alt: 'A kindergarten class outdoors under the trees, with Borey Williams homes behind',
+        width: 1400,
+        height: 1050,
+        thumbWidth: 240,
+        thumbHeight: 180,
+      },
+      {
+        src: '/_astro/community-school-04.webp',
+        thumbSrc: '/_astro/community-school-04-thumb.webp',
+        alt: 'Teachers at the school receiving Cambridge English certificates',
+        width: 1400,
+        height: 933,
+        thumbWidth: 240,
+        thumbHeight: 160,
+      },
+    ],
+  },
+  {
+    id: 'amenities',
+    label: 'Amenities',
+    images: [
+      {
+        src: '/_astro/community-amenities-01.webp',
+        thumbSrc: '/_astro/community-amenities-01-thumb.webp',
+        alt: 'Borey Williams amenity, photo 1',
+        width: 1400,
+        height: 873,
+        thumbWidth: 240,
+        thumbHeight: 150,
+      },
+      {
+        src: '/_astro/community-amenities-02.webp',
+        thumbSrc: '/_astro/community-amenities-02-thumb.webp',
+        alt: 'Borey Williams amenity, photo 2',
+        width: 1400,
+        height: 812,
+        thumbWidth: 240,
+        thumbHeight: 139,
+      },
+      {
+        src: '/_astro/community-amenities-03.webp',
+        thumbSrc: '/_astro/community-amenities-03-thumb.webp',
+        alt: 'Borey Williams amenity, photo 3',
+        width: 1400,
+        height: 942,
+        thumbWidth: 240,
+        thumbHeight: 162,
+      },
+    ],
+  },
+];
+
+export const DELIVERED_IMAGES: GalleryImage[] = [
+  {
+    src: '/_astro/california-villa-exterior-01.webp',
+    thumbSrc: '/_astro/california-villa-exterior-01-thumb.webp',
+    alt: 'A delivered Borey Williams home, photo 1',
+    width: 1400,
+    height: 818,
+    thumbWidth: 240,
+    thumbHeight: 140,
+  },
+  {
+    src: '/_astro/oasis-villa-exterior-01.webp',
+    thumbSrc: '/_astro/oasis-villa-exterior-01-thumb.webp',
+    alt: 'A delivered Borey Williams home, photo 2',
+    width: 1400,
+    height: 918,
+    thumbWidth: 240,
+    thumbHeight: 157,
+  },
+  {
+    src: '/_astro/sky-villa-exterior-01.webp',
+    thumbSrc: '/_astro/sky-villa-exterior-01-thumb.webp',
+    alt: 'A delivered Borey Williams home, photo 3',
+    width: 1400,
+    height: 1037,
+    thumbWidth: 240,
+    thumbHeight: 178,
+  },
+  {
+    src: '/_astro/legacy-villa-exterior-01.webp',
+    thumbSrc: '/_astro/legacy-villa-exterior-01-thumb.webp',
+    alt: 'A delivered Borey Williams home, photo 4',
+    width: 1400,
+    height: 969,
+    thumbWidth: 240,
+    thumbHeight: 166,
+  },
+  {
+    src: '/_astro/oasis-villa-exterior-02.webp',
+    thumbSrc: '/_astro/oasis-villa-exterior-02-thumb.webp',
+    alt: 'A delivered Borey Williams home, photo 5',
+    width: 1400,
+    height: 953,
+    thumbWidth: 240,
+    thumbHeight: 163,
+  },
+  {
+    src: '/_astro/sky-villa-exterior-02.webp',
+    thumbSrc: '/_astro/sky-villa-exterior-02-thumb.webp',
+    alt: 'A delivered Borey Williams home, photo 6',
+    width: 1400,
+    height: 959,
+    thumbWidth: 240,
+    thumbHeight: 164,
+  },
+  {
+    src: '/_astro/legacy-villa-exterior-02.webp',
+    thumbSrc: '/_astro/legacy-villa-exterior-02-thumb.webp',
+    alt: 'A delivered Borey Williams home, photo 7',
+    width: 1400,
+    height: 927,
+    thumbWidth: 240,
+    thumbHeight: 159,
+  },
+  {
+    src: '/_astro/delivered-home-08.webp',
+    thumbSrc: '/_astro/delivered-home-08-thumb.webp',
+    alt: 'A delivered Borey Williams home, photo 8',
+    width: 1400,
+    height: 933,
+    thumbWidth: 240,
+    thumbHeight: 160,
+  },
+];

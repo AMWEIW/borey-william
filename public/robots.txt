@@ -1,0 +1,3 @@
+# Not ready for search engines yet. Set PUBLIC_ALLOW_INDEXING=true to open it up.
+User-agent: *
+Disallow: /
