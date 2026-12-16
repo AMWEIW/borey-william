@@ -8,13 +8,12 @@ export function Intro() {
           <p className="eyebrow intro-eyebrow">
             BOREY WILLIAMS · PHNOM PENH, CAMBODIA
           </p>
-          <h2 className="section-title">HOMES YOU FALL IN LOVE WITH</h2>
+          <h2 className="section-title">A HOME. A COMMUNITY. A FUTURE.</h2>
           <p className="lede intro-lede">
-            Borey Williams has spent eight years building one thing: a real
-            community of well designed homes on the west side of Phnom Penh.
-            Four villa designs. Tree-lined streets. A K-12 international school
-            inside the gates. Everything you see on this page is built,
-            photographed as it stands, and open for you to visit.
+            For eight years, Borey Williams has been growing a welcoming
+            residential community on Phnom Penh’s west side. Discover four
+            villa designs, tree-lined streets, and a K–12 international school
+            within the gates. Come see the community for yourself.
           </p>
         </div>
 

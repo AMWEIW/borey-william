@@ -3,9 +3,10 @@ import { NAV_LINKS } from '../data/site';
 
 interface NavbarProps {
   onNavigate: (to: string) => void;
+  currentPath: string;
 }
 
-export function Navbar({ onNavigate }: NavbarProps) {
+export function Navbar({ onNavigate, currentPath }: NavbarProps) {
   const drawerRef = useRef<HTMLDialogElement>(null);
   const [isOpen, setIsOpen] = useState(false);
 
@@ -39,9 +40,15 @@ export function Navbar({ onNavigate }: NavbarProps) {
     onNavigate(href);
   };
 
+  const isActive = (href: string) => {
+    if (href === '#top') return currentPath === '/';
+    if (href === '/villas') return currentPath === '/villas' || currentPath.startsWith('/villas/');
+    return currentPath === href;
+  };
+
   return (
     <>
-      <header className="nav on-dark" id="top">
+      <header className="nav" id="top">
         <div className="nav-inner container">
           <a
             className="nav-logo"
@@ -49,8 +56,8 @@ export function Navbar({ onNavigate }: NavbarProps) {
             aria-label="Borey Williams"
             onClick={(e) => handleLinkClick(e, '#top')}
           >
-            <span className="logo">
-              <span className="logo-name">Borey Williams</span>
+            <span className="nav-wordmark">
+              <span className="nav-wordmark-name">BOREY WILLIAMS</span>
             </span>
           </a>
           <nav className="nav-links" aria-label="Main">
@@ -59,6 +66,8 @@ export function Navbar({ onNavigate }: NavbarProps) {
                 <li key={item.href}>
                   <a
                     href={item.href}
+                    className={isActive(item.href) ? 'is-active' : undefined}
+                    aria-current={isActive(item.href) ? 'page' : undefined}
                     onClick={(e) => handleLinkClick(e, item.href)}
                   >
                     {item.label}
@@ -69,10 +78,10 @@ export function Navbar({ onNavigate }: NavbarProps) {
           </nav>
           <a
             className="btn nav-cta"
-            href="/register"
-            onClick={(e) => handleLinkClick(e, '/register')}
+            href="/contact"
+            onClick={(e) => handleLinkClick(e, '/contact')}
           >
-            Register
+            Schedule a Visit
           </a>
           <button
             className="nav-menu-btn"
@@ -111,6 +120,8 @@ export function Navbar({ onNavigate }: NavbarProps) {
                 <li key={item.href}>
                   <a
                     href={item.href}
+                    className={isActive(item.href) ? 'is-active' : undefined}
+                    aria-current={isActive(item.href) ? 'page' : undefined}
                     onClick={(e) => handleLinkClick(e, item.href)}
                   >
                     {item.label}
@@ -120,10 +131,10 @@ export function Navbar({ onNavigate }: NavbarProps) {
               <li>
                 <a
                   className="btn"
-                  href="/register"
-                  onClick={(e) => handleLinkClick(e, '/register')}
+                  href="/contact"
+                  onClick={(e) => handleLinkClick(e, '/contact')}
                 >
-                  Register
+                  Schedule a Visit
                 </a>
               </li>
             </ul>

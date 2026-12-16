@@ -1,10 +1,10 @@
 export const NAV_LINKS = [
-  { href: '#villas', label: 'The Villas' },
-  { href: '#community', label: 'Community' },
-  { href: '#why-cambodia', label: 'Why Cambodia' },
-  { href: '#location', label: 'Location' },
-  { href: '/track-record', label: 'Track Record' },
-  { href: '/ownership', label: 'Ownership' },
+  { href: '#top', label: 'Home' },
+  { href: '/about', label: 'About' },
+  { href: '/villas', label: 'Villas' },
+  { href: '/lifestyle', label: 'Lifestyle' },
+  { href: '/location', label: 'Location' },
+  { href: '/contact', label: 'Contact' },
 ] as const;
 
 export const INTRO_STATS = [
@@ -39,6 +39,7 @@ export const WHY_REASONS = [
 
 export interface TravelTimeItem {
   label: string;
+  mapQuery: string;
   note?: string;
   value?: string;
   toValue?: string;
@@ -47,21 +48,23 @@ export interface TravelTimeItem {
 }
 
 export const TRAVEL_TIMES: TravelTimeItem[] = [
-  { label: 'Techo International Airport', value: '40', unit: 'mins' },
+  { label: 'Techo International Airport', mapQuery: 'Techo International Airport, Cambodia', value: '40', unit: 'mins' },
   {
     label: 'Central Phnom Penh (Independence Monument, 24 km)',
+    mapQuery: 'Independence Monument, Phnom Penh, Cambodia',
     note: 'depending on traffic',
     value: '40',
     toValue: ' to 60',
     unit: 'mins',
   },
-  { label: 'Techo National Hospital', value: '15', unit: 'mins' },
-  { label: 'Aeon Mall 2', value: '30', unit: 'mins' },
-  { label: 'Lucky Supermarket', value: '10', unit: 'mins' },
-  { label: 'ABA Bank', value: '10', unit: 'mins' },
-  { label: 'Royal Phnom Penh Golf Club', value: '15', unit: 'mins' },
+  { label: 'Techo National Hospital', mapQuery: 'Techo National Hospital, Cambodia', value: '15', unit: 'mins' },
+  { label: 'Aeon Mall 2', mapQuery: 'AEON Mall 2, Phnom Penh, Cambodia', value: '30', unit: 'mins' },
+  { label: 'Lucky Supermarket', mapQuery: 'Lucky Supermarket, Phnom Penh, Cambodia', value: '10', unit: 'mins' },
+  { label: 'ABA Bank', mapQuery: 'ABA Bank, Phnom Penh, Cambodia', value: '10', unit: 'mins' },
+  { label: 'Royal Phnom Penh Golf Club', mapQuery: 'Royal Phnom Penh Golf Club, Cambodia', value: '15', unit: 'mins' },
   {
     label: 'Paññāsāstra International School, Borey Williams Branch',
+    mapQuery: 'Borey Williams Angkor Chey, Angkor Chey Village, Snao District, Phnom Penh, Cambodia',
     onsite: true,
   },
 ];

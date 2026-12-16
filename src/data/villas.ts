@@ -41,8 +41,7 @@ export interface VillaData {
     posterHeight: number;
   };
   tabs: GalleryTabData[];
-  todoDescription: string;
-  todoSpecs: string;
+  description: string;
 }
 
 export const VILLAS: VillaData[] = [
@@ -206,9 +205,8 @@ export const VILLAS: VillaData[] = [
         placeholder: 'src/assets/media/villas/legacy/plans/01.jpg',
       },
     ],
-    todoDescription:
-      'TODO(BW): 2 to 3 sentence description of the Legacy Villa (under 40 words).',
-    todoSpecs: 'TODO(BW): key spec list for the Legacy Villa.',
+    description:
+      'Clean lines and timeless proportions define the Legacy Villa. The 224 m² home has four bedrooms and five bathrooms on a 300 m² lot.',
   },
   {
     id: 'sky',
@@ -379,9 +377,8 @@ export const VILLAS: VillaData[] = [
         placeholder: 'src/assets/media/villas/sky/plans/01.jpg',
       },
     ],
-    todoDescription:
-      'TODO(BW): 2 to 3 sentence description of the Sky Villa (under 40 words).',
-    todoSpecs: 'TODO(BW): key spec list for the Sky Villa.',
+    description:
+      'The Sky Villa pairs contemporary architecture with double-height glazing. It offers three bedrooms and four bathrooms across 246 m², on a 200 m² lot.',
   },
   {
     id: 'oasis',
@@ -552,9 +549,8 @@ export const VILLAS: VillaData[] = [
         placeholder: 'src/assets/media/villas/oasis/plans/01.jpg',
       },
     ],
-    todoDescription:
-      'TODO(BW): 2 to 3 sentence description of the Oasis Villa (under 40 words).',
-    todoSpecs: 'TODO(BW): key spec list for the Oasis Villa.',
+    description:
+      'A signature up-lit façade and premium finishes distinguish the Oasis Villa. It offers four bedrooms and four bathrooms across 418 m², on a 400 m² lot.',
   },
   {
     id: 'california',
@@ -771,9 +767,8 @@ export const VILLAS: VillaData[] = [
         placeholder: 'src/assets/media/villas/california/plans/01.jpg',
       },
     ],
-    todoDescription:
-      'TODO(BW): 2 to 3 sentence description of the California Villa (under 40 words).',
-    todoSpecs: 'TODO(BW): key spec list for the California Villa.',
+    description:
+      'The California Villa pairs a resort-style design with a private pool. It is the largest home in the collection, with 598 m² of living space on a 600 m² lot.',
   },
 ];
 

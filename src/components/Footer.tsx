@@ -1,5 +1,3 @@
-import { BrandMark } from './BrandMark';
-
 interface FooterProps {
   onNavigate: (to: string) => void;
 }
@@ -30,7 +28,7 @@ export function Footer({ onNavigate }: FooterProps) {
   };
 
   return (
-    <footer className="footer on-dark">
+    <footer className="footer">
       <div className="container footer-inner">
         <div className="footer-grid">
           <div className="footer-brand">
@@ -40,8 +38,7 @@ export function Footer({ onNavigate }: FooterProps) {
               aria-label="Borey Williams"
               onClick={(e) => handleLinkClick(e, '#top')}
             >
-              <BrandMark />
-              <span className="logo-name">Borey Williams</span>
+              <img className="footer-logo" src="/image-transparent.png" alt="" />
             </a>
             <p className="footer-tagline">
               Gated Villa Community · Phnom Penh, Cambodia

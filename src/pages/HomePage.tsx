@@ -33,6 +33,14 @@ export function HomePage({ onNavigate, onOpenLightbox }: HomePageProps) {
         <Founder />
         <Location />
         <Faq />
+        <section className="section closing-visit" id="visit">
+          <div className="container">
+            <p className="eyebrow">YOUR FUTURE HOME STARTS HERE</p>
+            <h2>Your next chapter<br /><em>starts here.</em></h2>
+            <p>Come see the homes, the streets, and the community for yourself.</p>
+            <button className="btn" type="button" onClick={() => onNavigate('/contact')}>Schedule a visit</button>
+          </div>
+        </section>
       </main>
       <MobileBar onNavigate={onNavigate} />
     </>

@@ -124,8 +124,7 @@ function VillaDialog({
               </div>
             </dl>
             <div className="villa-dialog-text prose">
-              <p className="todo">{villa.todoDescription}</p>
-              <p className="todo">{villa.todoSpecs}</p>
+              <p>{villa.description}</p>
             </div>
             <a
               className="btn villa-dialog-cta"
@@ -163,10 +162,11 @@ export function Villas({ onOpenLightbox, onNavigate }: VillasProps) {
     <section className="section villas" id="villas">
       <div className="container">
         <div className="villas-head reveal">
+          <p className="eyebrow villas-eyebrow">FIND YOUR HOME</p>
           <h2 className="section-title">THE VILLA COLLECTION</h2>
           <p className="lede villas-lede">
-            Four designs. Each one a private, single-family villa on its own
-            lot. Prices in US dollars.
+            Explore four distinct designs, each a private home on its own lot.
+            Prices are shown in US dollars.
           </p>
         </div>
         <ul className="villa-grid">
@@ -231,6 +231,7 @@ export function Villas({ onOpenLightbox, onNavigate }: VillasProps) {
                   >
                     View this villa →
                   </button>
+                  <a className="villa-detail-route" href={`/villas/${villa.id}`} onClick={(e) => { e.preventDefault(); onNavigate(`/villas/${villa.id}`); }}>Explore full details <span aria-hidden="true">↗</span></a>
                 </div>
               </div>
             </li>

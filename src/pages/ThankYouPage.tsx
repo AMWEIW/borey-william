@@ -1,17 +1,26 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 
 interface ThankYouPageProps {
   onNavigate: (to: string) => void;
 }
 
 export function ThankYouPage({ onNavigate }: ThankYouPageProps) {
+  const [isVisitRequest] = useState(() => {
+    try {
+      const raw = sessionStorage.getItem('bw.lead');
+      return raw ? Boolean((JSON.parse(raw) as { preferred_visit_date?: string }).preferred_visit_date) : false;
+    } catch {
+      return false;
+    }
+  });
+
   useEffect(() => {
     document.body.classList.add('page-thanks');
     try {
       const raw = sessionStorage.getItem('bw.lead');
       if (raw) {
         sessionStorage.removeItem('bw.lead');
-        const parsed = JSON.parse(raw) as { villa?: string };
+        const parsed = JSON.parse(raw) as { villa?: string; preferred_visit_date?: string };
         window.dispatchEvent(
           new CustomEvent('bw:lead', { detail: { villa: parsed.villa || '' } }),
         );
@@ -29,16 +38,15 @@ export function ThankYouPage({ onNavigate }: ThankYouPageProps) {
       <section className="section thanks">
         <div className="container is-narrow stack is-loose">
           <div className="stack">
-            <h1 className="section-title">THANK YOU. CHECK YOUR INBOX.</h1>
+            <h1 className="section-title">{isVisitRequest ? 'THANK YOU. WE HAVE YOUR VISIT REQUEST.' : 'THANK YOU. CHECK YOUR INBOX.'}</h1>
             <p className="lede">
-              We have sent your floor plans and prices. You can also download
-              them here.
+              {isVisitRequest ? 'Our team has received your preferred visit date and will contact you to confirm the arrangements.' : 'We have sent your floor plans and prices. You can also download them here.'}
             </p>
           </div>
-          <p className="lede small">
+          {!isVisitRequest && <p className="lede small">
             Your PDFs are on their way by email.{' '}
             <span className="todo">TODO(BW): add PDFs to public/downloads/</span>
-          </p>
+          </p>}
           <div className="stack thanks-live">
             <h2 className="thanks-live-title">Want to see it live?</h2>
             <p className="small">

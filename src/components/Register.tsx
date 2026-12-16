@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import type { ReactNode } from 'react';
 import {
   DIAL_CODES,
   OTHER_COUNTRIES,
@@ -6,16 +7,25 @@ import {
 } from '../data/countries';
 import { BUDGET_OPTIONS, FORM_COPY, PURPOSE_OPTIONS } from '../data/site';
 import { getAttribution } from '../utils/attribution';
+import { VILLAS } from '../data/villas';
 
 interface RegisterProps {
   onSuccess: () => void;
   onBack?: () => void;
+  appointmentMode?: boolean;
+  imageOverlay?: ReactNode;
 }
 
 const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
 const WEB3FORMS_ACCESS_KEY = (
   import.meta.env.VITE_WEB3FORMS_ACCESS_KEY || ''
 ).trim();
+const CURRENT_DATE = (() => {
+  const date = new Date();
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+  return `${date.getFullYear()}-${month}-${day}`;
+})();
 
 type FieldName =
   | 'first_name'
@@ -26,7 +36,7 @@ type FieldName =
   | 'country'
   | 'consent';
 
-export function Register({ onSuccess, onBack }: RegisterProps) {
+export function Register({ onSuccess, onBack, appointmentMode = false, imageOverlay }: RegisterProps) {
   const formRef = useRef<HTMLFormElement>(null);
   const mountedAtRef = useRef<number>(0);
   const formStartedRef = useRef(false);
@@ -39,6 +49,7 @@ export function Register({ onSuccess, onBack }: RegisterProps) {
   const [country, setCountry] = useState('');
   const [budget, setBudget] = useState('');
   const [purpose, setPurpose] = useState('');
+  const [preferredVisitDate, setPreferredVisitDate] = useState('');
   const [consent, setConsent] = useState(false);
 
   const [villaInterest, setVillaInterest] = useState(() => {
@@ -122,6 +133,12 @@ export function Register({ onSuccess, onBack }: RegisterProps) {
     if (isSubmitting) return;
     setFormError('');
 
+    if (appointmentMode && (!preferredVisitDate || preferredVisitDate < CURRENT_DATE)) {
+      setFormError('Choose a preferred visit date today or later.');
+      document.getElementById('preferred_visit_date')?.focus();
+      return;
+    }
+
     const checks: Array<{
       name: FieldName;
       value: string | boolean;
@@ -181,7 +198,7 @@ export function Register({ onSuccess, onBack }: RegisterProps) {
     }
 
     const fullName = `${firstName.trim()} ${lastName.trim()}`.trim();
-    const subjectParts = ['New Borey Williams Lead', fullName];
+    const subjectParts = [appointmentMode ? 'Borey Williams Visit Request' : 'New Borey Williams Lead', fullName];
     if (villaInterest) {
       subjectParts.push(villaInterest);
     }
@@ -202,6 +219,7 @@ export function Register({ onSuccess, onBack }: RegisterProps) {
       country,
       budget: budget || 'Not specified',
       purpose: purpose || 'Not specified',
+      preferred_visit_date: preferredVisitDate || 'Not specified',
       consent: consent ? 'yes' : 'no',
       villa_interest: villaInterest,
       interest,
@@ -239,7 +257,7 @@ export function Register({ onSuccess, onBack }: RegisterProps) {
       try {
         sessionStorage.setItem(
           'bw.lead',
-          JSON.stringify({ at: Date.now(), villa: villaInterest }),
+          JSON.stringify({ at: Date.now(), villa: villaInterest, preferred_visit_date: preferredVisitDate }),
         );
       } catch {
         // Ignore storage errors
@@ -270,6 +288,7 @@ export function Register({ onSuccess, onBack }: RegisterProps) {
               height={1066}
             />
           </picture>
+          {imageOverlay && <div className="register-image-overlay">{imageOverlay}</div>}
         </div>
         <div className="split-body register-body">
           <div className="register-panel">
@@ -287,10 +306,11 @@ export function Register({ onSuccess, onBack }: RegisterProps) {
                 </a>
               </p>
             )}
-            <h2 className="section-title is-left">REGISTER</h2>
+            <h2 className="section-title is-left">{appointmentMode ? 'SCHEDULE A VISIT' : 'REGISTER'}</h2>
             <p className="register-subtitle">
-              Get floor plans, prices, and the ownership guide. Sent the same
-              day.
+              {appointmentMode
+                ? 'Tell us your preferred date and the home you would like to see. Our team will contact you to confirm.'
+                : 'Get floor plans, prices, and the ownership guide. Sent the same day.'}
             </p>
             <form
               ref={formRef}
@@ -545,6 +565,20 @@ export function Register({ onSuccess, onBack }: RegisterProps) {
                 </div>
               </div>
 
+              {appointmentMode && <div className="form-row is-two appointment-fields">
+                <div className="field is-select">
+                  <select id="villa_interest" name="villa_interest" value={villaInterest} onChange={(e) => setVillaInterest(e.target.value)}>
+                    <option value="">Choose a villa</option>
+                    {VILLAS.map((villa) => <option key={villa.id} value={villa.id}>{villa.name}</option>)}
+                  </select>
+                  <label htmlFor="villa_interest">Villa of interest</label>
+                </div>
+                <div className="field">
+                  <input id="preferred_visit_date" name="preferred_visit_date" type="date" min={CURRENT_DATE} required value={preferredVisitDate} onChange={(e) => { setPreferredVisitDate(e.target.value); setFormError(''); }} />
+                  <label htmlFor="preferred_visit_date">Preferred visit date</label>
+                </div>
+              </div>}
+
               <div className="form-row is-two">
                 <div className="field is-select">
                   <select
@@ -635,11 +669,13 @@ export function Register({ onSuccess, onBack }: RegisterProps) {
                 aria-busy={isSubmitting ? 'true' : undefined}
               >
                 <span>
-                  {isSubmitting ? FORM_COPY.sending : 'SEND ME THE FLOOR PLANS'}
+                  {isSubmitting ? FORM_COPY.sending : appointmentMode ? 'REQUEST A VISIT' : 'SEND ME THE FLOOR PLANS'}
                 </span>
               </button>
               <p className="small form-note">
-                No spam. A real person replies, usually within one business day.
+                {appointmentMode
+                  ? 'Your request is not confirmed until our team contacts you.'
+                  : 'No spam. A real person replies, usually within one business day.'}
               </p>
             </form>
           </div>

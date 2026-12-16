@@ -12,17 +12,19 @@ import { PrivacyPage } from './pages/PrivacyPage';
 import { RegisterPage } from './pages/RegisterPage';
 import { ThankYouPage } from './pages/ThankYouPage';
 import { TrackRecordPage } from './pages/TrackRecordPage';
+import { AboutPage } from './pages/AboutPage';
+import { ContactPage } from './pages/ContactPage';
+import { VillaPage } from './pages/VillaPage';
+import { VILLAS } from './data/villas';
+import { VillasPage } from './pages/VillasPage';
+import { LifestylePage } from './pages/LifestylePage';
+import { LocationPage } from './pages/LocationPage';
 
-type RoutePath =
-  | '/'
-  | '/ownership'
-  | '/register'
-  | '/track-record'
-  | '/privacy'
-  | '/thank-you';
+type RoutePath = string;
 
 function normalizePath(pathname: string, hash = ''): RoutePath {
   const clean = pathname.replace(/\/+$/, '') || '/';
+  if (clean === '/about' || clean === '/contact' || clean === '/villas' || clean === '/lifestyle' || clean === '/location' || /^\/villas\/[\w-]+$/.test(clean)) return clean;
   if (
     clean === '/ownership' ||
     hash === '#ownership' ||
@@ -101,6 +103,19 @@ export default function App() {
       document.title = 'Privacy Policy | Borey Williams';
     } else if (route === '/thank-you') {
       document.title = 'Thank you | Borey Williams';
+    } else if (route === '/about') {
+      document.title = 'About Us | Borey Williams';
+    } else if (route === '/contact') {
+      document.title = 'Schedule a Visit | Borey Williams';
+    } else if (route === '/villas') {
+      document.title = 'Our Villas | Borey Williams';
+    } else if (route === '/lifestyle') {
+      document.title = 'Lifestyle | Borey Williams';
+    } else if (route === '/location') {
+      document.title = 'Location | Borey Williams';
+    } else if (route.startsWith('/villas/')) {
+      const villa = VILLAS.find((item) => route === `/villas/${item.id}`);
+      document.title = `${villa?.name ?? 'Villa'} | Borey Williams`;
     } else {
       document.title =
         'Designed Villas in Phnom Penh from $224,000 | Borey Williams';
@@ -225,8 +240,15 @@ export default function App() {
       <a className="skip-link" href="#main">
         Skip to content
       </a>
-      <Navbar onNavigate={navigate} />
-      {route === '/ownership' ? (
+      <Navbar onNavigate={navigate} currentPath={route} />
+      <div className="page-transition" key={route}>
+      {route === '/about' ? <AboutPage onNavigate={navigate} /> : route === '/contact' ? <ContactPage onNavigate={navigate} /> : route === '/location' ? <LocationPage onNavigate={navigate} /> : route === '/villas' ? (
+        <VillasPage onNavigate={navigate} />
+      ) : route.startsWith('/villas/') ? (
+        <VillaPage villaId={route.slice('/villas/'.length) as 'legacy' | 'sky' | 'oasis' | 'california'} onNavigate={navigate} onOpenLightbox={handleOpenLightbox} />
+      ) : route === '/lifestyle' ? (
+        <LifestylePage onNavigate={navigate} onOpenLightbox={handleOpenLightbox} />
+      ) : route === '/ownership' ? (
         <OwnershipPage onNavigate={navigate} />
       ) : route === '/register' ? (
         <RegisterPage onNavigate={navigate} />
@@ -246,6 +268,7 @@ export default function App() {
         />
       )}
       <Footer onNavigate={navigate} />
+      </div>
       <Lightbox
         state={lightboxState}
         onChangeIndex={(nextIndex) =>

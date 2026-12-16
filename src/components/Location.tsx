@@ -1,6 +1,14 @@
+import { useState } from 'react';
 import { TRAVEL_TIMES } from '../data/site';
 
 export function Location() {
+  const [selectedLabel, setSelectedLabel] = useState<string | null>(null);
+  const selectedItem = TRAVEL_TIMES.find((item) => item.label === selectedLabel);
+  const projectQuery = 'Borey Williams Angkor Chey, Kambol, Phnom Penh, Cambodia';
+  const mapQuery = selectedItem?.mapQuery ?? projectQuery;
+  const mapUrl = `https://maps.google.com/maps?q=${encodeURIComponent(mapQuery)}&z=14&output=embed`;
+  const mapsLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapQuery)}`;
+
   return (
     <section className="section is-mist location" id="location">
       <div className="container">
@@ -9,8 +17,8 @@ export function Location() {
             <div className="location-map-card">
               <div className="map-frame">
                 <iframe
-                  src="https://maps.google.com/maps?q=Borey%20Williams%20Angkor%20Chey%2C%20Kambol%2C%20Phnom%20Penh&ll=11.5789248,104.7647872&z=13&hl=en&output=embed"
-                  title="Map showing Borey Williams in Kambol District, west of Phnom Penh"
+                  src={mapUrl}
+                  title={`Map showing ${selectedItem?.label ?? 'Borey Williams'}`}
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
                   allowFullScreen
@@ -18,20 +26,27 @@ export function Location() {
               </div>
               <div className="location-map-foot">
                 <div className="location-address">
-                  <span className="location-district">
-                    Kambol District · West Phnom Penh
-                  </span>
+                  <span className="location-district">{selectedItem ? (selectedItem.onsite ? 'ON SITE' : 'SELECTED DESTINATION') : 'PROJECT LOCATION'}</span>
                   <span className="location-street">
-                    Project 2, Angkor Chey, Phnom Penh
+                    {selectedItem?.label ?? 'Project 2, Angkor Chey, Phnom Penh'}
                   </span>
                 </div>
+                {selectedItem && (
+                  <button
+                    className="location-project-reset"
+                    type="button"
+                    onClick={() => setSelectedLabel(null)}
+                  >
+                    Back to Borey Williams
+                  </button>
+                )}
                 <a
                   className="btn is-outline location-map-btn"
-                  href="https://maps.app.goo.gl/uWLA4miQzuuFPMmW9"
+                  href={mapsLink}
                   target="_blank"
                   rel="noopener"
                 >
-                  Open in Google Maps ↗
+                  Open pin in Google Maps ↗
                 </a>
               </div>
             </div>
@@ -40,44 +55,38 @@ export function Location() {
           <div className="location-times reveal">
             <div className="location-head">
               <p className="eyebrow">CONNECTED LIVING</p>
-              <h2 className="section-title is-left">TRAVEL TIMES</h2>
+              <h2 className="section-title is-left">PLACES AROUND YOU</h2>
               <p className="location-lede">
-                Everything you need day to day—from an international K-12
-                school inside the gates to hospitals, malls, and the new
-                airport.
+                Select a place to see its pin on the map. Drive times vary with traffic.
               </p>
             </div>
 
-            <ul className="times">
+            <div className="location-pin-list" aria-label="Nearby destinations">
+              <button
+                className={`location-pin${selectedLabel === null ? ' is-active' : ''}`}
+                type="button"
+                aria-pressed={selectedLabel === null}
+                onClick={() => setSelectedLabel(null)}
+              >
+                <span className="location-pin-name">Borey Williams</span>
+                <span className="location-pin-time">Project location</span>
+              </button>
               {TRAVEL_TIMES.map((item) => (
-                <li
-                  className={`time${item.onsite ? ' is-onsite' : ''}`}
+                <button
+                  className={`location-pin${selectedLabel === item.label ? ' is-active' : ''}`}
                   key={item.label}
+                  type="button"
+                  aria-pressed={selectedLabel === item.label}
+                  onClick={() => setSelectedLabel(item.label)}
                 >
-                  <div className="time-top">
-                    {item.onsite ? (
-                      <span className="time-onsite-badge">On site</span>
-                    ) : (
-                      <span className="time-value">
-                        <span className="numeral time-num">
-                          {item.value}
-                          {item.toValue && (
-                            <span className="time-to">{item.toValue}</span>
-                          )}
-                        </span>
-                        <span className="time-unit">{item.unit}</span>
-                      </span>
-                    )}
-                  </div>
-                  <div className="time-label">
-                    <span>{item.label}</span>
-                    {item.note && (
-                      <span className="time-note">{item.note}</span>
-                    )}
-                  </div>
-                </li>
+                  <span className="location-pin-name">{item.label}</span>
+                  <span className="location-pin-time">
+                    {item.onsite ? 'On site' : `${item.value}${item.toValue ?? ''} ${item.unit}`}
+                  </span>
+                  {item.note && <span className="location-pin-note">{item.note}</span>}
+                </button>
               ))}
-            </ul>
+            </div>
           </div>
         </div>
       </div>

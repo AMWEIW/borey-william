@@ -45,22 +45,22 @@ export function Hero({ onNavigate }: HeroProps) {
         <div className="hero-shade" aria-hidden="true" />
       </div>
       <div className="hero-content container">
-        <h1 className="hero-headline">{variant.headline}</h1>
-        <p className="hero-subline">{variant.subline}</p>
+        <h1 className="hero-headline">FIND YOUR PLACE.<br /><em>BUILD YOUR FUTURE.</em></h1>
+        <p className="hero-subline">Discover thoughtfully designed homes and a community where life begins.</p>
         <div className="hero-actions">
           <a
             className="btn"
-            href="/register"
+            href="/villas"
             data-cta="hero"
             onClick={(e) => {
               e.preventDefault();
-              onNavigate('/register');
+              onNavigate('/villas');
             }}
           >
-            Get floor plans and prices
+            Explore our villas
           </a>
-          <a className="btn is-outline-light" href="#film">
-            Watch the film
+          <a className="btn is-outline-light" href="/contact" onClick={(e) => { e.preventDefault(); onNavigate('/contact'); }}>
+            Schedule a visit
           </a>
         </div>
       </div>
