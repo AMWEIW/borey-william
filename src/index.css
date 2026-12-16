@@ -901,7 +901,7 @@ body:has(dialog[open]) {
 /* Hero */
 .hero {
     color: #fff;
-    background: var(--color-ink);
+    background: var(--color-paper);
     align-items: flex-end;
     min-height: 100svh;
     display: flex;
@@ -4147,7 +4147,7 @@ h1, h2, h3, h4, .display { letter-spacing: var(--tracking-display); }
 .about-hero, .villa-page-hero, .collection-hero, .lifestyle-hero { position: relative; overflow: hidden; }
 .about-hero:after, .villa-page-hero:after, .collection-hero:after, .lifestyle-hero:after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(6,20,49,.72), rgba(6,20,49,.12)); }
 .about-hero-copy, .villa-page-hero-copy, .collection-hero-copy, .lifestyle-hero-copy { position: relative; z-index: 1; }
-.villa-page-hero, .collection-hero, .lifestyle-hero { min-height: min(690px, 78svh); display: flex; align-items: end; color: white; background: #172B49; }
+.villa-page-hero, .collection-hero, .lifestyle-hero { min-height: min(690px, 78svh); display: flex; align-items: end; color: white; background: #fff; }
 .villa-page-hero > img, .collection-hero > img, .lifestyle-hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .villa-page-hero-copy, .collection-hero-copy, .lifestyle-hero-copy { padding-block: clamp(4rem, 8vw, 7rem); }
 .villa-page-hero h1, .collection-hero h1, .lifestyle-hero h1 { max-width: 13ch; color: white; font-size: clamp(3rem, 7vw, 6.4rem); line-height: 1; }
@@ -4212,7 +4212,7 @@ h1, h2, h3, h4, .display { letter-spacing: var(--tracking-display); }
 @media (prefers-reduced-motion: reduce) {
     .villa-card-img, .directory-image img { transition: none; }
 }
-.about-hero { min-height: min(650px, 76svh); display: flex; align-items: end; color: white; background: #172B49; }
+.about-hero { min-height: min(650px, 76svh); display: flex; align-items: end; color: white; background: #fff; }
 .about-hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .about-hero-copy { width: 100%; padding-block: clamp(4rem, 8vw, 7rem); }
 .about-hero-copy h1 { max-width: 13ch; color: white; font-size: clamp(2.9rem, 6.5vw, 5.8rem); line-height: 1.02; }
@@ -4268,7 +4268,7 @@ h1, h2, h3, h4, .display { letter-spacing: var(--tracking-display); }
     .villa-page-specs > div { min-height: 4.5rem; }
     .section.intro, .section.film, .section.why, .section.location, .section.track, .section.ownership, .section.how, .section.faq { padding-block: 2.5rem; }
 }
-.contact-page .register-media { min-height: clamp(28rem, 62svh, 42rem); background: #172B49; }
+.contact-page .register-media { min-height: clamp(28rem, 62svh, 42rem); background: #fff; }
 .register-image-overlay { position: absolute; z-index: 2; inset: 0; display: flex; align-items: end; padding: clamp(2rem, 5vw, 4.5rem); background: linear-gradient(180deg, rgba(8,22,48,0) 18%, rgba(8,22,48,.18) 42%, rgba(8,22,48,.84) 100%); color: #fff; }
 .contact-image-copy { max-width: 39rem; }
 .contact-image-copy .eyebrow { margin-bottom: .9rem; color: #E8D8B5; }
