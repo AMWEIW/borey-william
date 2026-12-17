@@ -7,6 +7,7 @@ import {
 } from '../data/countries';
 import { BUDGET_OPTIONS, FORM_COPY, PURPOSE_OPTIONS } from '../data/site';
 import { getAttribution } from '../utils/attribution';
+import { sendLeadEmail, type LeadEmailPayload } from '../utils/sendEmail';
 import { VILLAS } from '../data/villas';
 
 interface RegisterProps {
@@ -16,10 +17,6 @@ interface RegisterProps {
   imageOverlay?: ReactNode;
 }
 
-const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
-const WEB3FORMS_ACCESS_KEY = (
-  import.meta.env.VITE_WEB3FORMS_ACCESS_KEY || ''
-).trim();
 const CURRENT_DATE = (() => {
   const date = new Date();
   const month = String(date.getMonth() + 1).padStart(2, '0');
@@ -189,22 +186,13 @@ export function Register({ onSuccess, onBack, appointmentMode = false, imageOver
       return;
     }
 
-    if (!WEB3FORMS_ACCESS_KEY) {
-      console.error(
-        'Missing VITE_WEB3FORMS_ACCESS_KEY. Add it to .env.local or Cloudflare Pages environment variables.',
-      );
-      setFormError(FORM_COPY.errors.generic);
-      return;
-    }
-
     const fullName = `${firstName.trim()} ${lastName.trim()}`.trim();
     const subjectParts = [appointmentMode ? 'Borey Williams Visit Request' : 'New Borey Williams Lead', fullName];
     if (villaInterest) {
       subjectParts.push(villaInterest);
     }
 
-    const payload = {
-      access_key: WEB3FORMS_ACCESS_KEY,
+    const payload: LeadEmailPayload = {
       subject: subjectParts.join(' — '),
       from_name: 'Borey Williams Website',
       replyto: email.trim(),
@@ -239,21 +227,7 @@ export function Register({ onSuccess, onBack, appointmentMode = false, imageOver
 
     setIsSubmitting(true);
     try {
-      const res = await fetch(WEB3FORMS_ENDPOINT, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json',
-        },
-        body: JSON.stringify(payload),
-      });
-      const result = (await res.json()) as {
-        success?: boolean;
-        message?: string;
-      };
-      if (!res.ok || !result.success) {
-        throw new Error(result.message || `Web3Forms error: ${res.status}`);
-      }
+      await sendLeadEmail(payload);
       try {
         sessionStorage.setItem(
           'bw.lead',
