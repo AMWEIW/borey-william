@@ -1,0 +1,119 @@
+<div style="background-color: #f5f1e9; padding: 32px 16px; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; color: #1e2432;">
+  <table role="presentation" style="max-width: 560px; width: 100%; margin: 0 auto; background-color: #ffffff; border-radius: 10px; overflow: hidden; border: 1px solid #e7e1d6; border-collapse: collapse;">
+    
+    <!-- Header -->
+    <tr>
+      <td style="background-color: #172b49; padding: 24px 28px; border-bottom: 3px solid #b99a65;">
+        <div style="font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: #b99a65; font-weight: 600;">
+          Borey Williams
+        </div>
+        <h1 style="margin: 6px 0 0; font-size: 20px; font-weight: 600; color: #ffffff;">
+          New Inquiry from {{name}}
+        </h1>
+        <div style="margin-top: 4px; font-size: 12px; color: #b9c3d4;">
+          Received {{time}}
+        </div>
+      </td>
+    </tr>
+
+    <!-- Intro -->
+    <tr>
+      <td style="padding: 24px 28px 12px; font-size: 14px; line-height: 1.6; color: #1e2432;">
+        Hello,<br /><br />
+        A new inquiry has been submitted on the Borey Williams website. Here are the details:
+      </td>
+    </tr>
+
+    <!-- Details Card -->
+    <tr>
+      <td style="padding: 8px 28px 24px;">
+        <table role="presentation" style="width: 100%; border-collapse: collapse; background-color: #faf8f4; border: 1px solid #ebe5da; border-radius: 8px;">
+          <tr>
+            <td style="padding: 12px 16px; border-bottom: 1px solid #ebe5da; width: 40%; font-size: 12px; color: #616a79; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">
+              Name
+            </td>
+            <td style="padding: 12px 16px; border-bottom: 1px solid #ebe5da; font-size: 14px; color: #172b49; font-weight: 600;">
+              {{name}}
+            </td>
+          </tr>
+          <tr>
+            <td style="padding: 12px 16px; border-bottom: 1px solid #ebe5da; font-size: 12px; color: #616a79; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">
+              Email
+            </td>
+            <td style="padding: 12px 16px; border-bottom: 1px solid #ebe5da; font-size: 14px;">
+              <a href="mailto:{{email}}" style="color: #172b49; text-decoration: none;">{{email}}</a>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding: 12px 16px; border-bottom: 1px solid #ebe5da; font-size: 12px; color: #616a79; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">
+              Phone / WhatsApp
+            </td>
+            <td style="padding: 12px 16px; border-bottom: 1px solid #ebe5da; font-size: 14px;">
+              <a href="tel:{{phone_full}}" style="color: #172b49; text-decoration: none;">{{phone_full}}</a>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding: 12px 16px; border-bottom: 1px solid #ebe5da; font-size: 12px; color: #616a79; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">
+              Country
+            </td>
+            <td style="padding: 12px 16px; border-bottom: 1px solid #ebe5da; font-size: 14px; color: #1e2432;">
+              {{country}}
+            </td>
+          </tr>
+          <tr>
+            <td style="padding: 12px 16px; border-bottom: 1px solid #ebe5da; font-size: 12px; color: #616a79; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">
+              Villa of Interest
+            </td>
+            <td style="padding: 12px 16px; border-bottom: 1px solid #ebe5da; font-size: 14px; color: #1e2432;">
+              {{villa_interest}}
+            </td>
+          </tr>
+          <tr>
+            <td style="padding: 12px 16px; border-bottom: 1px solid #ebe5da; font-size: 12px; color: #616a79; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">
+              Preferred Visit
+            </td>
+            <td style="padding: 12px 16px; border-bottom: 1px solid #ebe5da; font-size: 14px; color: #1e2432;">
+              {{preferred_visit_date}}
+            </td>
+          </tr>
+          <tr>
+            <td style="padding: 12px 16px; border-bottom: 1px solid #ebe5da; font-size: 12px; color: #616a79; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">
+              Budget
+            </td>
+            <td style="padding: 12px 16px; border-bottom: 1px solid #ebe5da; font-size: 14px; color: #1e2432;">
+              {{budget}}
+            </td>
+          </tr>
+          <tr>
+            <td style="padding: 12px 16px; font-size: 12px; color: #616a79; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">
+              Purpose
+            </td>
+            <td style="padding: 12px 16px; font-size: 14px; color: #1e2432;">
+              {{purpose}}
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+
+    <!-- Quick Reply Button -->
+    <tr>
+      <td style="padding: 0 28px 28px;">
+        <a
+          href="mailto:{{email}}?subject=Re:%20Your%20Borey%20Williams%20Inquiry"
+          style="display: inline-block; background-color: #172b49; color: #ffffff; text-decoration: none; font-size: 13px; font-weight: 600; padding: 12px 22px; border-radius: 6px;"
+        >
+          Reply to {{name}}
+        </a>
+      </td>
+    </tr>
+
+    <!-- Footer -->
+    <tr>
+      <td style="background-color: #faf8f4; padding: 14px 28px; border-top: 1px solid #ebe5da; font-size: 12px; color: #616a79;">
+        Borey Williams · Angkor Chey Village, Snao District, Phnom Penh
+      </td>
+    </tr>
+
+  </table>
+</div>

@@ -1,3 +1,11 @@
+export const company = {
+  name: 'Borey Williams',
+  email: 'info@boreywilliams.com',
+  phones: ['+(855) 085 200 909', '+(855) 069 32 82 02'],
+  address: 'Angkor Chey Village, Snao District, Phnom Penh, Cambodia',
+  bookingUrl: (import.meta.env.VITE_BOOKING_URL || '').trim() || '/contact',
+} as const;
+
 export const NAV_LINKS = [
   { href: '#top', label: 'Home' },
   { href: '/about', label: 'About' },

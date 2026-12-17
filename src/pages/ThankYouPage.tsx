@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { company } from '../data/site';
 
 interface ThankYouPageProps {
   onNavigate: (to: string) => void;
@@ -50,13 +51,27 @@ export function ThankYouPage({ onNavigate }: ThankYouPageProps) {
           <div className="stack thanks-live">
             <h2 className="thanks-live-title">Want to see it live?</h2>
             <p className="small">
-              <span className="btn" aria-disabled="true">
-                Book a video tour
-              </span>
-              <br />
-              <span className="todo">
-                TODO(BW): booking link (company.bookingUrl in site.ts)
-              </span>
+              {company.bookingUrl.startsWith('/') || company.bookingUrl.startsWith('#') ? (
+                <a
+                  className="btn"
+                  href={company.bookingUrl}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate(company.bookingUrl);
+                  }}
+                >
+                  Book a video tour
+                </a>
+              ) : (
+                <a
+                  className="btn"
+                  href={company.bookingUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Book a video tour
+                </a>
+              )}
             </p>
           </div>
           <p className="thanks-back">

@@ -12,6 +12,7 @@ import { VILLAS } from '../data/villas';
 
 interface RegisterProps {
   onSuccess: () => void;
+  onError?: () => void;
   onBack?: () => void;
   appointmentMode?: boolean;
   imageOverlay?: ReactNode;
@@ -33,7 +34,7 @@ type FieldName =
   | 'country'
   | 'consent';
 
-export function Register({ onSuccess, onBack, appointmentMode = false, imageOverlay }: RegisterProps) {
+export function Register({ onSuccess, onError, onBack, appointmentMode = false, imageOverlay }: RegisterProps) {
   const formRef = useRef<HTMLFormElement>(null);
   const mountedAtRef = useRef<number>(0);
   const formStartedRef = useRef(false);
@@ -241,6 +242,7 @@ export function Register({ onSuccess, onBack, appointmentMode = false, imageOver
       console.error(err);
       setIsSubmitting(false);
       setFormError(FORM_COPY.errors.generic);
+      onError?.();
     }
   };
 
