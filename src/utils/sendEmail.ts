@@ -14,11 +14,15 @@ export interface LeadEmailPayload {
   phone: string;
   phone_full: string;
   country: string;
+  preferred_project: string;
+  villa_interest: string;
+  preferred_visit_date: string;
+  number_of_visitors: string;
+  visitor_type: string;
+  additional_message: string;
   budget: string;
   purpose: string;
-  preferred_visit_date: string;
   consent: 'yes' | 'no';
-  villa_interest: string;
   interest: string;
   variant: string;
   utm_source: string;
@@ -77,12 +81,18 @@ function formatEmailJsSummary(payload: LeadEmailPayload): {
     `Email: ${payload.email}`,
     `Phone / WhatsApp: ${payload.phone_full || payload.phone}`,
     `Country: ${payload.country}`,
-    `Villa of interest: ${payload.villa_interest || 'Not specified'}`,
+    `Preferred project: ${payload.preferred_project || 'Not specified'}`,
+    `Preferred house type: ${payload.villa_interest || 'Not specified'}`,
     `Preferred visit date: ${payload.preferred_visit_date || 'Not specified'}`,
+    `Number of visitors: ${payload.number_of_visitors || 'Not specified'}`,
+    `Visitor type: ${payload.visitor_type || 'Not specified'}`,
     `Budget: ${payload.budget || 'Not specified'}`,
     `Purpose: ${payload.purpose || 'Not specified'}`,
   ];
 
+  if (payload.additional_message) {
+    lines.push(`Message: ${payload.additional_message}`);
+  }
   if (payload.interest) {
     lines.push(`Interest: ${payload.interest}`);
   }

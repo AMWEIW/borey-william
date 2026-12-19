@@ -6,14 +6,22 @@ interface ThankYouPageProps {
 }
 
 export function ThankYouPage({ onNavigate }: ThankYouPageProps) {
-  const [isVisitRequest] = useState(() => {
+  const [leadSummary] = useState<{
+    villa?: string;
+    project?: string;
+    preferred_visit_date?: string;
+    visitor_type?: string;
+    visitors?: string;
+  } | null>(() => {
     try {
       const raw = sessionStorage.getItem('bw.lead');
-      return raw ? Boolean((JSON.parse(raw) as { preferred_visit_date?: string }).preferred_visit_date) : false;
+      return raw ? JSON.parse(raw) : null;
     } catch {
-      return false;
+      return null;
     }
   });
+
+  const isVisitRequest = Boolean(leadSummary?.preferred_visit_date);
 
   useEffect(() => {
     document.body.classList.add('page-thanks');
@@ -21,7 +29,7 @@ export function ThankYouPage({ onNavigate }: ThankYouPageProps) {
       const raw = sessionStorage.getItem('bw.lead');
       if (raw) {
         sessionStorage.removeItem('bw.lead');
-        const parsed = JSON.parse(raw) as { villa?: string; preferred_visit_date?: string };
+        const parsed = JSON.parse(raw) as { villa?: string };
         window.dispatchEvent(
           new CustomEvent('bw:lead', { detail: { villa: parsed.villa || '' } }),
         );
@@ -39,51 +47,71 @@ export function ThankYouPage({ onNavigate }: ThankYouPageProps) {
       <section className="section thanks">
         <div className="container is-narrow stack is-loose">
           <div className="stack">
-            <h1 className="section-title">{isVisitRequest ? 'THANK YOU. WE HAVE YOUR VISIT REQUEST.' : 'THANK YOU. CHECK YOUR INBOX.'}</h1>
+            <p className="eyebrow">CONFIRMATION</p>
+            <h1 className="section-title">
+              {isVisitRequest
+                ? 'THANK YOU. YOUR VISIT REQUEST IS RECEIVED.'
+                : 'THANK YOU. YOUR INQUIRY IS RECEIVED.'}
+            </h1>
             <p className="lede">
-              {isVisitRequest ? 'Our team has received your preferred visit date and will contact you to confirm the arrangements.' : 'We have sent your floor plans and prices. You can also download them here.'}
+              {isVisitRequest
+                ? 'Our Phnom Penh sales team has received your preferred visit details and will contact you shortly to confirm your appointment.'
+                : 'Our team has received your request and will send the floor plans, pricing details, and ownership guide shortly.'}
             </p>
           </div>
-          {!isVisitRequest && <p className="lede small">
-            Your PDFs are on their way by email.{' '}
-            <span className="todo">TODO(BW): add PDFs to public/downloads/</span>
-          </p>}
-          <div className="stack thanks-live">
-            <h2 className="thanks-live-title">Want to see it live?</h2>
-            <p className="small">
-              {company.bookingUrl.startsWith('/') || company.bookingUrl.startsWith('#') ? (
-                <a
-                  className="btn"
-                  href={company.bookingUrl}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onNavigate(company.bookingUrl);
-                  }}
-                >
-                  Book a video tour
-                </a>
-              ) : (
-                <a
-                  className="btn"
-                  href={company.bookingUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Book a video tour
-                </a>
+
+          {leadSummary && (
+            <dl className="thanks-summary">
+              {leadSummary.project && (
+                <div>
+                  <dt>Preferred Project</dt>
+                  <dd>{leadSummary.project}</dd>
+                </div>
               )}
+              {leadSummary.villa && (
+                <div>
+                  <dt>Preferred House Type</dt>
+                  <dd>{leadSummary.villa}</dd>
+                </div>
+              )}
+              {leadSummary.preferred_visit_date && (
+                <div>
+                  <dt>Preferred Visit Date</dt>
+                  <dd>{leadSummary.preferred_visit_date}</dd>
+                </div>
+              )}
+              {leadSummary.visitors && (
+                <div>
+                  <dt>Number of Visitors</dt>
+                  <dd>
+                    {leadSummary.visitors}
+                    {leadSummary.visitor_type
+                      ? ` (${leadSummary.visitor_type})`
+                      : ''}
+                  </dd>
+                </div>
+              )}
+            </dl>
+          )}
+
+          <div className="stack thanks-live">
+            <h2 className="thanks-live-title">Need immediate assistance?</h2>
+            <p className="small">
+              Call us at <a href="tel:+855085200909">{company.phones[0]}</a> or
+              email <a href={`mailto:${company.email}`}>{company.email}</a>.
             </p>
           </div>
+
           <p className="thanks-back">
             <a
               className="link"
-              href="/"
+              href="/villas"
               onClick={(e) => {
                 e.preventDefault();
-                onNavigate('/');
+                onNavigate('/villas');
               }}
             >
-              Back to the villas
+              Return to Explore Our Homes
             </a>
           </p>
         </div>

@@ -42,7 +42,13 @@ export function Navbar({ onNavigate, currentPath }: NavbarProps) {
 
   const isActive = (href: string) => {
     if (href === '#top') return currentPath === '/';
-    if (href === '/villas') return currentPath === '/villas' || currentPath.startsWith('/villas/');
+    if (href === '/villas') {
+      return (
+        currentPath === '/villas' ||
+        currentPath.startsWith('/villas/') ||
+        currentPath === '/custom-home'
+      );
+    }
     return currentPath === href;
   };
 

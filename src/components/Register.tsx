@@ -5,10 +5,16 @@ import {
   OTHER_COUNTRIES,
   PRIORITY_COUNTRIES,
 } from '../data/countries';
-import { BUDGET_OPTIONS, FORM_COPY, PURPOSE_OPTIONS } from '../data/site';
+import {
+  BUDGET_OPTIONS,
+  FORM_COPY,
+  PREFERRED_PROJECT_OPTIONS,
+  PURPOSE_OPTIONS,
+  VISITOR_TYPE_OPTIONS,
+} from '../data/site';
+import { VILLAS } from '../data/villas';
 import { getAttribution } from '../utils/attribution';
 import { sendLeadEmail, type LeadEmailPayload } from '../utils/sendEmail';
-import { VILLAS } from '../data/villas';
 
 interface RegisterProps {
   onSuccess: () => void;
@@ -32,9 +38,20 @@ type FieldName =
   | 'dial_code'
   | 'phone'
   | 'country'
+  | 'number_of_visitors'
+  | 'preferred_visit_date'
+  | 'preferred_project'
+  | 'villa_interest'
+  | 'visitor_type'
   | 'consent';
 
-export function Register({ onSuccess, onError, onBack, appointmentMode = false, imageOverlay }: RegisterProps) {
+export function Register({
+  onSuccess,
+  onError,
+  onBack,
+  appointmentMode = false,
+  imageOverlay,
+}: RegisterProps) {
   const formRef = useRef<HTMLFormElement>(null);
   const mountedAtRef = useRef<number>(0);
   const formStartedRef = useRef(false);
@@ -42,14 +59,18 @@ export function Register({ onSuccess, onError, onBack, appointmentMode = false, 
   const [firstName, setFirstName] = useState('');
   const [lastName, setLastName] = useState('');
   const [email, setEmail] = useState('');
-  const [dialCode, setDialCode] = useState('61');
+  const [dialCode, setDialCode] = useState('855');
   const [phone, setPhone] = useState('');
   const [country, setCountry] = useState('');
-  const [budget, setBudget] = useState('');
-  const [purpose, setPurpose] = useState('');
-  const [preferredVisitDate, setPreferredVisitDate] = useState('');
-  const [consent, setConsent] = useState(false);
-
+  const [preferredProject, setPreferredProject] = useState(() => {
+    try {
+      return (
+        sessionStorage.getItem('bw.project') || 'Borey Williams Angkor Chey'
+      );
+    } catch {
+      return 'Borey Williams Angkor Chey';
+    }
+  });
   const [villaInterest, setVillaInterest] = useState(() => {
     try {
       return sessionStorage.getItem('bw.villa_interest') || '';
@@ -57,6 +78,14 @@ export function Register({ onSuccess, onError, onBack, appointmentMode = false, 
       return '';
     }
   });
+  const [preferredVisitDate, setPreferredVisitDate] = useState('');
+  const [numberOfVisitors, setNumberOfVisitors] = useState('1');
+  const [visitorType, setVisitorType] = useState('Visiting Alone');
+  const [additionalMessage, setAdditionalMessage] = useState('');
+  const [budget, setBudget] = useState('');
+  const [purpose, setPurpose] = useState('');
+  const [consent, setConsent] = useState(false);
+
   const [interest, setInterest] = useState(() => {
     try {
       return sessionStorage.getItem('bw.interest') || '';
@@ -95,6 +124,21 @@ export function Register({ onSuccess, onError, onBack, appointmentMode = false, 
       return value ? '' : FORM_COPY.errors.consent;
     }
     const trimmed = String(value).trim();
+    if (name === 'preferred_visit_date') {
+      if (!appointmentMode && !trimmed) return '';
+      if (!trimmed || trimmed < CURRENT_DATE) {
+        return 'Choose a visit date today or later.';
+      }
+      return '';
+    }
+    if (name === 'number_of_visitors') {
+      if (!appointmentMode && !trimmed) return '';
+      const count = Number(trimmed);
+      if (!Number.isFinite(count) || count < 1) {
+        return FORM_COPY.errors.visitors;
+      }
+      return '';
+    }
     if (!trimmed) {
       return FORM_COPY.errors.required;
     }
@@ -118,7 +162,9 @@ export function Register({ onSuccess, onError, onBack, appointmentMode = false, 
     const target = e.target;
     if (
       !formStartedRef.current &&
-      (target instanceof HTMLInputElement || target instanceof HTMLSelectElement) &&
+      (target instanceof HTMLInputElement ||
+        target instanceof HTMLSelectElement ||
+        target instanceof HTMLTextAreaElement) &&
       target.type !== 'hidden'
     ) {
       formStartedRef.current = true;
@@ -131,25 +177,40 @@ export function Register({ onSuccess, onError, onBack, appointmentMode = false, 
     if (isSubmitting) return;
     setFormError('');
 
-    if (appointmentMode && (!preferredVisitDate || preferredVisitDate < CURRENT_DATE)) {
-      setFormError('Choose a preferred visit date today or later.');
-      document.getElementById('preferred_visit_date')?.focus();
-      return;
-    }
-
     const checks: Array<{
       name: FieldName;
       value: string | boolean;
       id: string;
     }> = [
-        { name: 'first_name', value: firstName, id: 'first_name' },
-        { name: 'last_name', value: lastName, id: 'last_name' },
-        { name: 'email', value: email, id: 'email' },
-        { name: 'dial_code', value: dialCode, id: 'dial_code' },
-        { name: 'phone', value: phone, id: 'phone' },
-        { name: 'country', value: country, id: 'country' },
-        { name: 'consent', value: consent, id: 'consent' },
-      ];
+      { name: 'first_name', value: firstName, id: 'first_name' },
+      { name: 'last_name', value: lastName, id: 'last_name' },
+      { name: 'email', value: email, id: 'email' },
+      { name: 'country', value: country, id: 'country' },
+      { name: 'dial_code', value: dialCode, id: 'dial_code' },
+      { name: 'phone', value: phone, id: 'phone' },
+      {
+        name: 'preferred_project',
+        value: preferredProject,
+        id: 'preferred_project',
+      },
+      {
+        name: 'villa_interest',
+        value: villaInterest || (appointmentMode ? '' : 'Not specified'),
+        id: 'villa_interest',
+      },
+      {
+        name: 'number_of_visitors',
+        value: numberOfVisitors,
+        id: 'number_of_visitors',
+      },
+      {
+        name: 'preferred_visit_date',
+        value: preferredVisitDate,
+        id: 'preferred_visit_date',
+      },
+      { name: 'visitor_type', value: visitorType, id: 'visitor_type' },
+      { name: 'consent', value: consent, id: 'consent' },
+    ];
 
     const nextErrors: Partial<Record<FieldName, string>> = {};
     let firstInvalidId: string | null = null;
@@ -177,7 +238,8 @@ export function Register({ onSuccess, onError, onBack, appointmentMode = false, 
     const attribution = getAttribution();
     const cleanDial = dialCode.replace(/\D/g, '');
     const cleanPhone = phone.replace(/\D/g, '').replace(/^0+/, '');
-    const phoneFull = cleanDial && cleanPhone ? `+${cleanDial}${cleanPhone}` : '';
+    const phoneFull =
+      cleanDial && cleanPhone ? `+${cleanDial}${cleanPhone}` : '';
 
     const form = formRef.current;
     if (!form) return;
@@ -187,10 +249,21 @@ export function Register({ onSuccess, onError, onBack, appointmentMode = false, 
       return;
     }
 
+    const selectedHouseName =
+      VILLAS.find((v) => v.id === villaInterest)?.name ||
+      (villaInterest === 'custom-home'
+        ? 'Custom Home Service'
+        : villaInterest || 'Not specified');
+
     const fullName = `${firstName.trim()} ${lastName.trim()}`.trim();
-    const subjectParts = [appointmentMode ? 'Borey Williams Visit Request' : 'New Borey Williams Lead', fullName];
-    if (villaInterest) {
-      subjectParts.push(villaInterest);
+    const subjectParts = [
+      appointmentMode
+        ? 'Borey Williams Visit Request'
+        : 'Borey Williams Property Inquiry',
+      fullName,
+    ];
+    if (selectedHouseName !== 'Not specified') {
+      subjectParts.push(selectedHouseName);
     }
 
     const payload: LeadEmailPayload = {
@@ -206,11 +279,15 @@ export function Register({ onSuccess, onError, onBack, appointmentMode = false, 
       phone: phone.trim(),
       phone_full: phoneFull,
       country,
+      preferred_project: preferredProject || 'Not specified',
+      villa_interest: selectedHouseName,
+      preferred_visit_date: preferredVisitDate || 'Not specified',
+      number_of_visitors: numberOfVisitors || '1',
+      visitor_type: visitorType || 'Visiting Alone',
+      additional_message: additionalMessage.trim() || 'None',
       budget: budget || 'Not specified',
       purpose: purpose || 'Not specified',
-      preferred_visit_date: preferredVisitDate || 'Not specified',
       consent: consent ? 'yes' : 'no',
-      villa_interest: villaInterest,
       interest,
       variant: attribution.variant || '',
       utm_source: attribution.utm_source || '',
@@ -232,7 +309,14 @@ export function Register({ onSuccess, onError, onBack, appointmentMode = false, 
       try {
         sessionStorage.setItem(
           'bw.lead',
-          JSON.stringify({ at: Date.now(), villa: villaInterest, preferred_visit_date: preferredVisitDate }),
+          JSON.stringify({
+            at: Date.now(),
+            villa: selectedHouseName,
+            project: preferredProject,
+            preferred_visit_date: preferredVisitDate,
+            visitors: numberOfVisitors,
+            visitor_type: visitorType,
+          }),
         );
       } catch {
         // Ignore storage errors
@@ -264,8 +348,11 @@ export function Register({ onSuccess, onError, onBack, appointmentMode = false, 
               height={1066}
             />
           </picture>
-          {imageOverlay && <div className="register-image-overlay">{imageOverlay}</div>}
+          {imageOverlay && (
+            <div className="register-image-overlay">{imageOverlay}</div>
+          )}
         </div>
+
         <div className="split-body register-body">
           <div className="register-panel">
             {onBack && (
@@ -278,23 +365,24 @@ export function Register({ onSuccess, onError, onBack, appointmentMode = false, 
                     onBack();
                   }}
                 >
-                  ← Back to the villas
+                  ← Back to Home
                 </a>
               </p>
             )}
-            <h2 className="section-title is-left">{appointmentMode ? 'SCHEDULE A VISIT' : 'REGISTER'}</h2>
+            <h2 className="section-title is-left">
+              {appointmentMode ? 'SCHEDULE A VISIT' : 'INQUIRE & REGISTER'}
+            </h2>
             <p className="register-subtitle">
               {appointmentMode
-                ? 'Tell us your preferred date and the home you would like to see. Our team will contact you to confirm.'
-                : 'Get floor plans, prices, and the ownership guide. Sent the same day.'}
+                ? 'Choose your preferred project, house model, and visit date. Our Phnom Penh sales team will confirm your private tour.'
+                : 'Request official floor plans, current pricing, and the foreign ownership guide, or arrange a visit.'}
             </p>
             <form
               ref={formRef}
               className="form"
               data-min-seconds="4"
-              data-villas="legacy,sky,oasis,california"
               method="POST"
-              name="bw-foreign-buyer"
+              name="bw-visit-inquiry"
               noValidate
               onFocus={handleFocusIn}
               onSubmit={handleSubmit}
@@ -339,7 +427,7 @@ export function Register({ onSuccess, onError, onBack, appointmentMode = false, 
                       )
                     }
                   />
-                  <label htmlFor="first_name">First name</label>
+                  <label htmlFor="first_name">First Name</label>
                   <p
                     className="field-error"
                     id="first_name-error"
@@ -381,7 +469,7 @@ export function Register({ onSuccess, onError, onBack, appointmentMode = false, 
                       )
                     }
                   />
-                  <label htmlFor="last_name">Last name</label>
+                  <label htmlFor="last_name">Last Name</label>
                   <p
                     className="field-error"
                     id="last_name-error"
@@ -419,7 +507,7 @@ export function Register({ onSuccess, onError, onBack, appointmentMode = false, 
                       )
                     }
                   />
-                  <label htmlFor="email">Email</label>
+                  <label htmlFor="email">Email Address</label>
                   <p className="field-error" id="email-error" aria-live="polite">
                     {errors.email || ''}
                   </p>
@@ -467,7 +555,7 @@ export function Register({ onSuccess, onError, onBack, appointmentMode = false, 
                       </option>
                     ))}
                   </select>
-                  <label htmlFor="country">Country of residence</label>
+                  <label htmlFor="country">Country</label>
                   <p
                     className="field-error"
                     id="country-error"
@@ -480,8 +568,9 @@ export function Register({ onSuccess, onError, onBack, appointmentMode = false, 
 
               <div className="form-row is-phone">
                 <div
-                  className={`field is-select is-dial${errors.dial_code ? ' is-invalid' : ''
-                    }`}
+                  className={`field is-select is-dial${
+                    errors.dial_code ? ' is-invalid' : ''
+                  }`}
                 >
                   <select
                     id="dial_code"
@@ -500,12 +589,15 @@ export function Register({ onSuccess, onError, onBack, appointmentMode = false, 
                     }}
                   >
                     {DIAL_CODES.map((opt) => (
-                      <option key={`${opt.label}-${opt.value}`} value={opt.value}>
+                      <option
+                        key={`${opt.label}-${opt.value}`}
+                        value={opt.value}
+                      >
                         {opt.label}
                       </option>
                     ))}
                   </select>
-                  <label htmlFor="dial_code">Country code</label>
+                  <label htmlFor="dial_code">Country Code</label>
                 </div>
 
                 <div className={`field${errors.phone ? ' is-invalid' : ''}`}>
@@ -534,26 +626,167 @@ export function Register({ onSuccess, onError, onBack, appointmentMode = false, 
                       )
                     }
                   />
-                  <label htmlFor="phone">Mobile or WhatsApp</label>
+                  <label htmlFor="phone">Phone Number</label>
                   <p className="field-error" id="phone-error" aria-live="polite">
                     {errors.phone || ''}
                   </p>
                 </div>
               </div>
 
-              {appointmentMode && <div className="form-row is-two appointment-fields">
-                <div className="field is-select">
-                  <select id="villa_interest" name="villa_interest" value={villaInterest} onChange={(e) => setVillaInterest(e.target.value)}>
-                    <option value="">Choose a villa</option>
-                    {VILLAS.map((villa) => <option key={villa.id} value={villa.id}>{villa.name}</option>)}
+              <div className="form-row is-two">
+                <div
+                  className={`field is-select${
+                    errors.preferred_project ? ' is-invalid' : ''
+                  }`}
+                >
+                  <select
+                    id="preferred_project"
+                    name="preferred_project"
+                    required
+                    value={preferredProject}
+                    onChange={(e) => {
+                      setPreferredProject(e.target.value);
+                      setFieldError(
+                        'preferred_project',
+                        validateField('preferred_project', e.target.value),
+                      );
+                    }}
+                  >
+                    {PREFERRED_PROJECT_OPTIONS.map((proj) => (
+                      <option key={proj} value={proj}>
+                        {proj}
+                      </option>
+                    ))}
                   </select>
-                  <label htmlFor="villa_interest">Villa of interest</label>
+                  <label htmlFor="preferred_project">Preferred Project</label>
+                  <p className="field-error" aria-live="polite">
+                    {errors.preferred_project || ''}
+                  </p>
                 </div>
-                <div className="field">
-                  <input id="preferred_visit_date" name="preferred_visit_date" type="date" min={CURRENT_DATE} required value={preferredVisitDate} onChange={(e) => { setPreferredVisitDate(e.target.value); setFormError(''); }} />
-                  <label htmlFor="preferred_visit_date">Preferred visit date</label>
+
+                <div
+                  className={`field is-select${
+                    errors.villa_interest ? ' is-invalid' : ''
+                  }`}
+                >
+                  <select
+                    id="villa_interest"
+                    name="villa_interest"
+                    required={appointmentMode}
+                    value={villaInterest}
+                    aria-invalid={errors.villa_interest ? 'true' : undefined}
+                    onChange={(e) => {
+                      setVillaInterest(e.target.value);
+                      if (errors.villa_interest) {
+                        setFieldError(
+                          'villa_interest',
+                          validateField('villa_interest', e.target.value),
+                        );
+                      }
+                    }}
+                  >
+                    <option value="">Select house type</option>
+                    {VILLAS.map((villa) => (
+                      <option key={villa.id} value={villa.id}>
+                        {villa.name} ({villa.category})
+                      </option>
+                    ))}
+                    <option value="custom-home">Custom Home Service</option>
+                    <option value="Not sure yet">Not sure yet</option>
+                  </select>
+                  <label htmlFor="villa_interest">Preferred House Type</label>
+                  <p className="field-error" aria-live="polite">
+                    {errors.villa_interest || ''}
+                  </p>
                 </div>
-              </div>}
+              </div>
+
+              <div className="form-row is-three">
+                <div
+                  className={`field${
+                    errors.preferred_visit_date ? ' is-invalid' : ''
+                  }`}
+                >
+                  <input
+                    id="preferred_visit_date"
+                    name="preferred_visit_date"
+                    type="date"
+                    min={CURRENT_DATE}
+                    required={appointmentMode}
+                    value={preferredVisitDate}
+                    aria-invalid={
+                      errors.preferred_visit_date ? 'true' : undefined
+                    }
+                    onChange={(e) => {
+                      setPreferredVisitDate(e.target.value);
+                      setFieldError(
+                        'preferred_visit_date',
+                        validateField('preferred_visit_date', e.target.value),
+                      );
+                      setFormError('');
+                    }}
+                  />
+                  <label htmlFor="preferred_visit_date">Visit Date</label>
+                  <p className="field-error" aria-live="polite">
+                    {errors.preferred_visit_date || ''}
+                  </p>
+                </div>
+
+                <div
+                  className={`field${
+                    errors.number_of_visitors ? ' is-invalid' : ''
+                  }`}
+                >
+                  <input
+                    id="number_of_visitors"
+                    name="number_of_visitors"
+                    type="number"
+                    min={1}
+                    max={20}
+                    required={appointmentMode}
+                    placeholder=" "
+                    value={numberOfVisitors}
+                    aria-invalid={errors.number_of_visitors ? 'true' : undefined}
+                    onChange={(e) => {
+                      setNumberOfVisitors(e.target.value);
+                      setFieldError(
+                        'number_of_visitors',
+                        validateField('number_of_visitors', e.target.value),
+                      );
+                    }}
+                  />
+                  <label htmlFor="number_of_visitors">Number of Visitors</label>
+                  <p className="field-error" aria-live="polite">
+                    {errors.number_of_visitors || ''}
+                  </p>
+                </div>
+
+                <div
+                  className={`field is-select${
+                    errors.visitor_type ? ' is-invalid' : ''
+                  }`}
+                >
+                  <select
+                    id="visitor_type"
+                    name="visitor_type"
+                    value={visitorType}
+                    onChange={(e) => {
+                      setVisitorType(e.target.value);
+                      setFieldError(
+                        'visitor_type',
+                        validateField('visitor_type', e.target.value),
+                      );
+                    }}
+                  >
+                    {VISITOR_TYPE_OPTIONS.map((type) => (
+                      <option key={type} value={type}>
+                        {type}
+                      </option>
+                    ))}
+                  </select>
+                  <label htmlFor="visitor_type">Visitor Type</label>
+                </div>
+              </div>
 
               <div className="form-row is-two">
                 <div className="field is-select">
@@ -563,14 +796,14 @@ export function Register({ onSuccess, onError, onBack, appointmentMode = false, 
                     value={budget}
                     onChange={(e) => setBudget(e.target.value)}
                   >
-                    <option value="">Select</option>
+                    <option value="">Optional</option>
                     {BUDGET_OPTIONS.map((opt) => (
                       <option key={opt} value={opt}>
                         {opt}
                       </option>
                     ))}
                   </select>
-                  <label htmlFor="budget">Budget</label>
+                  <label htmlFor="budget">Estimated Budget</label>
                 </div>
 
                 <div className="field is-select">
@@ -580,7 +813,7 @@ export function Register({ onSuccess, onError, onBack, appointmentMode = false, 
                     value={purpose}
                     onChange={(e) => setPurpose(e.target.value)}
                   >
-                    <option value="">Select</option>
+                    <option value="">Optional</option>
                     {PURPOSE_OPTIONS.map((opt) => (
                       <option key={opt} value={opt}>
                         {opt}
@@ -591,9 +824,24 @@ export function Register({ onSuccess, onError, onBack, appointmentMode = false, 
                 </div>
               </div>
 
+              <div className="field is-textarea">
+                <textarea
+                  id="additional_message"
+                  name="additional_message"
+                  rows={3}
+                  placeholder=" "
+                  value={additionalMessage}
+                  onChange={(e) => setAdditionalMessage(e.target.value)}
+                />
+                <label htmlFor="additional_message">
+                  Additional Message (optional)
+                </label>
+              </div>
+
               <div
-                className={`field is-check${errors.consent ? ' is-invalid' : ''
-                  }`}
+                className={`field is-check${
+                  errors.consent ? ' is-invalid' : ''
+                }`}
               >
                 <label className="check">
                   <input
@@ -617,8 +865,8 @@ export function Register({ onSuccess, onError, onBack, appointmentMode = false, 
                     }}
                   />
                   <span>
-                    I agree to be contacted about Borey Williams homes by Borey
-                    Williams and its sales partner, and I accept the{' '}
+                    I agree to be contacted by Borey Williams regarding my
+                    inquiry or property visit, and I accept the{' '}
                     <a href="/privacy" target="_blank" rel="noopener">
                       Privacy Policy
                     </a>
@@ -630,11 +878,7 @@ export function Register({ onSuccess, onError, onBack, appointmentMode = false, 
                 </p>
               </div>
 
-              <p
-                className="form-error"
-                role="alert"
-                hidden={!formError}
-              >
+              <p className="form-error" role="alert" hidden={!formError}>
                 {formError}
               </p>
 
@@ -645,13 +889,17 @@ export function Register({ onSuccess, onError, onBack, appointmentMode = false, 
                 aria-busy={isSubmitting ? 'true' : undefined}
               >
                 <span>
-                  {isSubmitting ? FORM_COPY.sending : appointmentMode ? 'REQUEST A VISIT' : 'SEND ME THE FLOOR PLANS'}
+                  {isSubmitting
+                    ? FORM_COPY.sending
+                    : appointmentMode
+                      ? 'SCHEDULE MY VISIT'
+                      : 'REQUEST FLOOR PLANS & DETAILS'}
                 </span>
               </button>
               <p className="small form-note">
                 {appointmentMode
-                  ? 'Your request is not confirmed until our team contacts you.'
-                  : 'No spam. A real person replies, usually within one business day.'}
+                  ? 'Our sales team will confirm your preferred visit date and time.'
+                  : 'No spam. Our team replies promptly, usually within one business day.'}
               </p>
             </form>
           </div>

@@ -6,25 +6,38 @@ import {
   type LightboxState,
 } from './components/Lightbox';
 import { Navbar } from './components/Navbar';
+import { VILLAS } from './data/villas';
+import { AboutPage } from './pages/AboutPage';
+import { ContactPage } from './pages/ContactPage';
+import { CustomHomePage } from './pages/CustomHomePage';
 import { HomePage } from './pages/HomePage';
+import { LifestylePage } from './pages/LifestylePage';
+import { LocationPage } from './pages/LocationPage';
 import { OwnershipPage } from './pages/OwnershipPage';
 import { PrivacyPage } from './pages/PrivacyPage';
+import { ProjectsPage } from './pages/ProjectsPage';
 import { RegisterPage } from './pages/RegisterPage';
 import { ThankYouPage } from './pages/ThankYouPage';
 import { TrackRecordPage } from './pages/TrackRecordPage';
-import { AboutPage } from './pages/AboutPage';
-import { ContactPage } from './pages/ContactPage';
 import { VillaPage } from './pages/VillaPage';
-import { VILLAS } from './data/villas';
 import { VillasPage } from './pages/VillasPage';
-import { LifestylePage } from './pages/LifestylePage';
-import { LocationPage } from './pages/LocationPage';
 
 type RoutePath = string;
 
 function normalizePath(pathname: string, hash = ''): RoutePath {
   const clean = pathname.replace(/\/+$/, '') || '/';
-  if (clean === '/about' || clean === '/contact' || clean === '/villas' || clean === '/lifestyle' || clean === '/location' || /^\/villas\/[\w-]+$/.test(clean)) return clean;
+  if (
+    clean === '/about' ||
+    clean === '/projects' ||
+    clean === '/custom-home' ||
+    clean === '/contact' ||
+    clean === '/villas' ||
+    clean === '/lifestyle' ||
+    clean === '/location' ||
+    /^\/villas\/[\w-]+$/.test(clean)
+  ) {
+    return clean;
+  }
   if (
     clean === '/ownership' ||
     hash === '#ownership' ||
@@ -94,31 +107,35 @@ export default function App() {
 
   useEffect(() => {
     if (route === '/ownership') {
-      document.title = 'Ownership & How Buying Works | Borey Williams';
+      document.title = 'Foreign Ownership & How Buying Works | Borey Williams';
+    } else if (route === '/projects') {
+      document.title = 'Our Projects | Borey Williams';
+    } else if (route === '/custom-home') {
+      document.title = 'Custom Home Service | Borey Williams';
     } else if (route === '/register') {
-      document.title = 'Register | Borey Williams';
+      document.title = 'Request Floor Plans & Pricing | Borey Williams';
     } else if (route === '/track-record') {
       document.title = 'Track Record | Borey Williams';
     } else if (route === '/privacy') {
       document.title = 'Privacy Policy | Borey Williams';
     } else if (route === '/thank-you') {
-      document.title = 'Thank you | Borey Williams';
+      document.title = 'Thank You | Borey Williams';
     } else if (route === '/about') {
-      document.title = 'About Us | Borey Williams';
+      document.title = 'About Borey Williams | Phnom Penh, Cambodia';
     } else if (route === '/contact') {
-      document.title = 'Schedule a Visit | Borey Williams';
+      document.title = 'Contact & Schedule a Visit | Borey Williams';
     } else if (route === '/villas') {
-      document.title = 'Our Villas | Borey Williams';
+      document.title = 'Explore Our Homes | Borey Williams';
     } else if (route === '/lifestyle') {
-      document.title = 'Lifestyle | Borey Williams';
+      document.title = 'Facilities & Lifestyle | Borey Williams';
     } else if (route === '/location') {
-      document.title = 'Location | Borey Williams';
+      document.title = 'Location & Connectivity | Borey Williams';
     } else if (route.startsWith('/villas/')) {
       const villa = VILLAS.find((item) => route === `/villas/${item.id}`);
-      document.title = `${villa?.name ?? 'Villa'} | Borey Williams`;
+      document.title = `${villa?.name ?? 'Home Details'} | Borey Williams`;
     } else {
       document.title =
-        'Designed Villas in Phnom Penh from $224,000 | Borey Williams';
+        'Borey Williams | American-Style Residential Communities in Phnom Penh';
     }
   }, [route]);
 
@@ -242,32 +259,52 @@ export default function App() {
       </a>
       <Navbar onNavigate={navigate} currentPath={route} />
       <div className="page-transition" key={route}>
-      {route === '/about' ? <AboutPage onNavigate={navigate} /> : route === '/contact' ? <ContactPage onNavigate={navigate} /> : route === '/location' ? <LocationPage onNavigate={navigate} /> : route === '/villas' ? (
-        <VillasPage onNavigate={navigate} />
-      ) : route.startsWith('/villas/') ? (
-        <VillaPage villaId={route.slice('/villas/'.length) as 'legacy' | 'sky' | 'oasis' | 'california'} onNavigate={navigate} onOpenLightbox={handleOpenLightbox} />
-      ) : route === '/lifestyle' ? (
-        <LifestylePage onNavigate={navigate} onOpenLightbox={handleOpenLightbox} />
-      ) : route === '/ownership' ? (
-        <OwnershipPage onNavigate={navigate} />
-      ) : route === '/register' ? (
-        <RegisterPage onNavigate={navigate} />
-      ) : route === '/track-record' ? (
-        <TrackRecordPage
-          onNavigate={navigate}
-          onOpenLightbox={handleOpenLightbox}
-        />
-      ) : route === '/privacy' ? (
-        <PrivacyPage onNavigate={navigate} />
-      ) : route === '/thank-you' ? (
-        <ThankYouPage onNavigate={navigate} />
-      ) : (
-        <HomePage
-          onNavigate={navigate}
-          onOpenLightbox={handleOpenLightbox}
-        />
-      )}
-      <Footer onNavigate={navigate} />
+        {route === '/about' ? (
+          <AboutPage onNavigate={navigate} />
+        ) : route === '/projects' ? (
+          <ProjectsPage
+            onNavigate={navigate}
+            onOpenLightbox={handleOpenLightbox}
+          />
+        ) : route === '/custom-home' ? (
+          <CustomHomePage onNavigate={navigate} />
+        ) : route === '/contact' ? (
+          <ContactPage onNavigate={navigate} />
+        ) : route === '/location' ? (
+          <LocationPage onNavigate={navigate} />
+        ) : route === '/villas' ? (
+          <VillasPage onNavigate={navigate} />
+        ) : route.startsWith('/villas/') ? (
+          <VillaPage
+            villaId={route.slice('/villas/'.length)}
+            onNavigate={navigate}
+            onOpenLightbox={handleOpenLightbox}
+          />
+        ) : route === '/lifestyle' ? (
+          <LifestylePage
+            onNavigate={navigate}
+            onOpenLightbox={handleOpenLightbox}
+          />
+        ) : route === '/ownership' ? (
+          <OwnershipPage onNavigate={navigate} />
+        ) : route === '/register' ? (
+          <RegisterPage onNavigate={navigate} />
+        ) : route === '/track-record' ? (
+          <TrackRecordPage
+            onNavigate={navigate}
+            onOpenLightbox={handleOpenLightbox}
+          />
+        ) : route === '/privacy' ? (
+          <PrivacyPage onNavigate={navigate} />
+        ) : route === '/thank-you' ? (
+          <ThankYouPage onNavigate={navigate} />
+        ) : (
+          <HomePage
+            onNavigate={navigate}
+            onOpenLightbox={handleOpenLightbox}
+          />
+        )}
+        <Footer onNavigate={navigate} />
       </div>
       <Lightbox
         state={lightboxState}

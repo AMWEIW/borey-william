@@ -1,17 +1,22 @@
+import { company } from '../data/site';
+
 interface FooterProps {
   onNavigate: (to: string) => void;
 }
 
 const EXPLORE_LINKS = [
-  { href: '#villas', label: 'The Villas' },
-  { href: '#community', label: 'Community' },
-  { href: '#why-cambodia', label: 'Why Cambodia' },
-  { href: '#location', label: 'Location' },
+  { href: '/about', label: 'About Borey Williams' },
+  { href: '/projects', label: 'Our Projects' },
+  { href: '/villas', label: 'Explore Our Homes' },
+  { href: '/custom-home', label: 'Custom Home Service' },
+  { href: '/lifestyle', label: 'Facilities & Lifestyle' },
+  { href: '/location', label: 'Location & Map' },
   { href: '/track-record', label: 'Track Record' },
-  { href: '/ownership', label: 'Ownership' },
+  { href: '/ownership', label: 'Foreign Ownership' },
 ] as const;
 
 const INQUIRY_LINKS = [
+  { href: '/contact', label: 'Schedule a Visit' },
   { href: '/register', label: 'Floor Plans & Prices' },
   { href: '#how-buying-works', label: 'How Buying Works' },
   { href: '#faq', label: 'Questions & FAQ' },
@@ -41,10 +46,10 @@ export function Footer({ onNavigate }: FooterProps) {
               <img className="footer-logo" src="/image-transparent.png" alt="" />
             </a>
             <p className="footer-tagline">
-              Gated Villa Community · Phnom Penh, Cambodia
+              American-Style Gated Communities · Phnom Penh, Cambodia
             </p>
             <p className="footer-address">
-              Project 2, Angkor Chey, Kambol District ·{' '}
+              {company.address} ·{' '}
               <a
                 href="https://maps.app.goo.gl/uWLA4miQzuuFPMmW9"
                 target="_blank"
@@ -53,6 +58,11 @@ export function Footer({ onNavigate }: FooterProps) {
               >
                 Google Maps ↗
               </a>
+            </p>
+            <p className="footer-address">
+              <a href="tel:+855085200909">{company.phones[0]}</a> ·{' '}
+              <a href="tel:+855069328202">{company.phones[1]}</a> ·{' '}
+              <a href={`mailto:${company.email}`}>{company.email}</a>
             </p>
           </div>
 
@@ -91,14 +101,15 @@ export function Footer({ onNavigate }: FooterProps) {
 
         <div className="footer-bottom">
           <p className="fine footer-disclaimer">
-            All photographs show completed Borey Williams homes and facilities.
-            Prices in USD as of June 2026, excluding VAT, subject to change.
-            Foreign ownership is via a registered trust under Cambodia&apos;s
+            Photographs depict completed Borey Williams residences and
+            community facilities. Where model-specific photography or pricing is
+            pending, please contact our sales team for current details. Foreign
+            ownership is structured via a registered trust under Cambodia&apos;s
             2019 Trust Law. General information only, not legal, tax, or
             financial advice.
           </p>
           <p className="fine footer-copy">
-            © 2026 Borey Williams Co., Ltd. All rights reserved.
+            © 2026 {company.legalName} All rights reserved.
           </p>
         </div>
       </div>

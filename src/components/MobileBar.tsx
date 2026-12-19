@@ -35,13 +35,13 @@ export function MobileBar({ onNavigate }: MobileBarProps) {
     >
       <a
         className="btn is-block"
-        href="/register"
+        href="/contact"
         onClick={(e) => {
           e.preventDefault();
-          onNavigate('/register');
+          onNavigate('/contact');
         }}
       >
-        Get floor plans and prices
+        Schedule a Visit
       </a>
     </div>
   );

@@ -28,15 +28,15 @@ const FILM_REELS: FilmReel[] = [
     posterHeight: 1066,
     playLabel: 'Play the community film',
   },
-  ...VILLAS.map((villa) => ({
+  ...VILLAS.filter((villa) => Boolean(villa.walkthrough)).map((villa) => ({
     id: villa.id,
     tabLabel: villa.name.replace(' Villa', ''),
     title: `${villa.name} Walkthrough`,
     caption: villa.descriptor,
-    embedUrl: villa.walkthrough.embedUrl,
-    posterSrc: villa.walkthrough.posterSrc,
-    posterWidth: villa.walkthrough.posterWidth,
-    posterHeight: villa.walkthrough.posterHeight,
+    embedUrl: villa.walkthrough!.embedUrl,
+    posterSrc: villa.walkthrough!.posterSrc,
+    posterWidth: villa.walkthrough!.posterWidth,
+    posterHeight: villa.walkthrough!.posterHeight,
     playLabel: `Play the ${villa.name} walkthrough`,
   })),
 ];

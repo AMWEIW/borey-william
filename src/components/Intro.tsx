@@ -1,19 +1,16 @@
-import { INTRO_STATS } from '../data/site';
+import { ABOUT_PILLARS, INTRO_STATS } from '../data/site';
 
 export function Intro() {
   return (
-    <section className="section intro" id="intro">
+    <section className="section intro" id="about">
       <div className="container">
         <div className="intro-head reveal">
           <p className="eyebrow intro-eyebrow">
-            BOREY WILLIAMS · PHNOM PENH, CAMBODIA
+            ABOUT BOREY WILLIAMS · PHNOM PENH, CAMBODIA
           </p>
-          <h2 className="section-title">A HOME. A COMMUNITY. A FUTURE.</h2>
+          <h2 className="section-title">American Living. Built for Generations.</h2>
           <p className="lede intro-lede">
-            For eight years, Borey Williams has been growing a welcoming
-            residential community on Phnom Penh’s west side. Discover four
-            villa designs, tree-lined streets, and a K–12 international school
-            within the gates. Come see the community for yourself.
+            American-inspired communities for modern family life in Cambodia.
           </p>
         </div>
 
@@ -22,6 +19,16 @@ export function Intro() {
             <li className="stat" key={stat.label}>
               <span className="numeral">{stat.value}</span>
               <span className="stat-label">{stat.label}</span>
+            </li>
+          ))}
+        </ul>
+
+        <ul className="about-pillars-grid reveal">
+          {ABOUT_PILLARS.map((pillar) => (
+            <li className="about-pillar-card" key={pillar.num}>
+              <span className="about-pillar-icon" aria-hidden="true">{['⌂', '▦', '✓', '◇'][Number(pillar.num) - 1]}</span>
+              <h3>{pillar.title}</h3>
+              <p>{pillar.body}</p>
             </li>
           ))}
         </ul>

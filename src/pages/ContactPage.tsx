@@ -45,7 +45,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
             </div>
             <div className="contact-detail">
               <h2>Email</h2>
-              <a href="mailto:themeht23@gmail.com">info@boreywilliams.com</a>
+              <a href="mailto:info@boreywilliams.com">info@boreywilliams.com</a>
             </div>
             <div className="contact-detail">
               <h2>Visit us</h2>

@@ -1,11 +1,35 @@
-import { useState } from 'react';
-import { TRAVEL_TIMES } from '../data/site';
+import { useMemo, useState } from 'react';
+import { PROJECTS, type ProjectId } from '../data/projects';
+import { TRAVEL_TIMES, type ConnectivityCategory } from '../data/site';
+
+const CONNECTIVITY_CATEGORIES: ConnectivityCategory[] = [
+  'All',
+  'Shopping Centers',
+  'Schools',
+  'Hospitals & Clinics',
+  'Main Roads & Airport',
+  'Landmarks',
+];
 
 export function Location() {
+  const [selectedProjectId, setSelectedProjectId] =
+    useState<ProjectId>('angkor-chey');
+  const [selectedCategory, setSelectedCategory] =
+    useState<ConnectivityCategory>('All');
   const [selectedLabel, setSelectedLabel] = useState<string | null>(null);
-  const selectedItem = TRAVEL_TIMES.find((item) => item.label === selectedLabel);
-  const projectQuery = 'Borey Williams Angkor Chey, Kambol, Phnom Penh, Cambodia';
-  const mapQuery = selectedItem?.mapQuery ?? projectQuery;
+
+  const activeProject =
+    PROJECTS.find((p) => p.id === selectedProjectId) ?? PROJECTS[0];
+
+  const visibleItems = useMemo(() => {
+    if (selectedCategory === 'All') return TRAVEL_TIMES;
+    return TRAVEL_TIMES.filter((item) => item.category === selectedCategory);
+  }, [selectedCategory]);
+
+  const selectedItem = TRAVEL_TIMES.find(
+    (item) => item.label === selectedLabel,
+  );
+  const mapQuery = selectedItem?.mapQuery ?? activeProject.mapQuery;
   const mapUrl = `https://maps.google.com/maps?q=${encodeURIComponent(mapQuery)}&z=14&output=embed`;
   const mapsLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapQuery)}`;
 
@@ -18,7 +42,7 @@ export function Location() {
               <div className="map-frame">
                 <iframe
                   src={mapUrl}
-                  title={`Map showing ${selectedItem?.label ?? 'Borey Williams'}`}
+                  title={`Map showing ${selectedItem?.label ?? activeProject.name}`}
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
                   allowFullScreen
@@ -26,9 +50,15 @@ export function Location() {
               </div>
               <div className="location-map-foot">
                 <div className="location-address">
-                  <span className="location-district">{selectedItem ? (selectedItem.onsite ? 'ON SITE' : 'SELECTED DESTINATION') : 'PROJECT LOCATION'}</span>
+                  <span className="location-district">
+                    {selectedItem
+                      ? selectedItem.onsite
+                        ? 'ON SITE · ANGKOR CHEY'
+                        : selectedItem.category.toUpperCase()
+                      : `${activeProject.shortName.toUpperCase()} LOCATION`}
+                  </span>
                   <span className="location-street">
-                    {selectedItem?.label ?? 'Project 2, Angkor Chey, Phnom Penh'}
+                    {selectedItem?.label ?? activeProject.location}
                   </span>
                 </div>
                 {selectedItem && (
@@ -37,7 +67,7 @@ export function Location() {
                     type="button"
                     onClick={() => setSelectedLabel(null)}
                   >
-                    Back to Borey Williams
+                    Back to {activeProject.shortName}
                   </button>
                 )}
                 <a
@@ -54,11 +84,58 @@ export function Location() {
 
           <div className="location-times reveal">
             <div className="location-head">
-              <p className="eyebrow">CONNECTED LIVING</p>
-              <h2 className="section-title is-left">PLACES AROUND YOU</h2>
+              <p className="eyebrow">LOCATION &amp; CONNECTIVITY</p>
+              <h2 className="section-title is-left">CONNECTED LIVING IN KAMBOL</h2>
               <p className="location-lede">
-                Select a place to see its pin on the map. Drive times vary with traffic.
+                Switch between our two Kambol District developments or select a
+                nearby destination to inspect its map pin. Drive times vary with
+                traffic.
               </p>
+            </div>
+
+            <div
+              className="location-project-switch"
+              role="group"
+              aria-label="Project map selector"
+            >
+              {PROJECTS.map((proj) => (
+                <button
+                  key={proj.id}
+                  type="button"
+                  className={`filter-pill${
+                    proj.id === selectedProjectId && selectedLabel === null
+                      ? ' is-active'
+                      : ''
+                  }`}
+                  onClick={() => {
+                    setSelectedProjectId(proj.id);
+                    setSelectedLabel(null);
+                  }}
+                >
+                  {proj.shortName}
+                </button>
+              ))}
+            </div>
+
+            <div
+              className="location-cat-pills"
+              role="tablist"
+              aria-label="Filter nearby landmarks"
+            >
+              {CONNECTIVITY_CATEGORIES.map((cat) => (
+                <button
+                  key={cat}
+                  type="button"
+                  role="tab"
+                  aria-selected={selectedCategory === cat}
+                  className={`location-cat-pill${
+                    selectedCategory === cat ? ' is-active' : ''
+                  }`}
+                  onClick={() => setSelectedCategory(cat)}
+                >
+                  {cat}
+                </button>
+              ))}
             </div>
 
             <div className="location-pin-list" aria-label="Nearby destinations">
@@ -68,10 +145,15 @@ export function Location() {
                 aria-pressed={selectedLabel === null}
                 onClick={() => setSelectedLabel(null)}
               >
-                <span className="location-pin-name">Borey Williams</span>
-                <span className="location-pin-time">Project location</span>
+                <span className="location-pin-name">
+                  {activeProject.name}
+                  <small className="location-pin-sub">
+                    {activeProject.location}
+                  </small>
+                </span>
+                <span className="location-pin-time">Project site</span>
               </button>
-              {TRAVEL_TIMES.map((item) => (
+              {visibleItems.map((item) => (
                 <button
                   className={`location-pin${selectedLabel === item.label ? ' is-active' : ''}`}
                   key={item.label}
@@ -79,11 +161,17 @@ export function Location() {
                   aria-pressed={selectedLabel === item.label}
                   onClick={() => setSelectedLabel(item.label)}
                 >
-                  <span className="location-pin-name">{item.label}</span>
-                  <span className="location-pin-time">
-                    {item.onsite ? 'On site' : `${item.value}${item.toValue ?? ''} ${item.unit}`}
+                  <span className="location-pin-name">
+                    {item.label}
+                    {item.note && (
+                      <small className="location-pin-sub">{item.note}</small>
+                    )}
                   </span>
-                  {item.note && <span className="location-pin-note">{item.note}</span>}
+                  <span className="location-pin-time">
+                    {item.onsite
+                      ? 'On site'
+                      : `${item.value}${item.toValue ?? ''} ${item.unit}`}
+                  </span>
                 </button>
               ))}
             </div>

@@ -45,8 +45,11 @@ export function Hero({ onNavigate }: HeroProps) {
         <div className="hero-shade" aria-hidden="true" />
       </div>
       <div className="hero-content container">
-        <h1 className="hero-headline">FIND YOUR PLACE.<br /><em>BUILD YOUR FUTURE.</em></h1>
-        <p className="hero-subline">Discover thoughtfully designed homes and a community where life begins.</p>
+        <p className="eyebrow hero-eyebrow">
+          BOREY WILLIAMS · PHNOM PENH, CAMBODIA
+        </p>
+        <h1 className="hero-headline">{variant.headline}</h1>
+        <p className="hero-subline">American-style homes in a thoughtfully planned Phnom Penh community.</p>
         <div className="hero-actions">
           <a
             className="btn"
@@ -57,10 +60,17 @@ export function Hero({ onNavigate }: HeroProps) {
               onNavigate('/villas');
             }}
           >
-            Explore our villas
+            Explore Our Homes
           </a>
-          <a className="btn is-outline-light" href="/contact" onClick={(e) => { e.preventDefault(); onNavigate('/contact'); }}>
-            Schedule a visit
+          <a
+            className="btn is-outline-light"
+            href="/contact"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('/contact');
+            }}
+          >
+            Schedule a Visit
           </a>
         </div>
       </div>
