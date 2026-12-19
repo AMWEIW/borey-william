@@ -11,7 +11,7 @@ export function Intro() {
           <h2 className="section-title">A HOME. A COMMUNITY. A FUTURE.</h2>
           <p className="lede intro-lede">
             For eight years, Borey Williams has been growing a welcoming
-            residential community on Phnom Penh’s west side. Discover four
+            residential community on Phnom Penh’s west side. Discover seven
             villa designs, tree-lined streets, and a K–12 international school
             within the gates. Come see the community for yourself.
           </p>

@@ -214,7 +214,7 @@ export const FORM_COPY = {
     consent: 'Please tick the box so we can contact you.',
     tooFast: 'Please take a moment and try again.',
     generic:
-      'Something went wrong. Your details are still here, please try again or message us on WhatsApp.',
+      'Our email registration service is temporarily unavailable. Your details are still here—please reach our team directly by phone or email.',
   },
   sending: 'SENDING',
 } as const;

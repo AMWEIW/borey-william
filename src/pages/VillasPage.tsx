@@ -9,7 +9,7 @@ export function VillasPage({ onNavigate }: VillasPageProps) {
   return <main id="main" className="villas-page">
     <section className="collection-hero">
       <img src="/_astro/legacy-villa-card.webp" alt="Legacy Villa framed by landscaped greenery" fetchPriority="high" />
-      <div className="container collection-hero-copy"><p className="eyebrow">THE BOREY WILLIAMS COLLECTION</p><h1>Homes with a sense<br /><em>of belonging.</em></h1><p>Four individual designs, thoughtfully made for life in Phnom Penh.</p></div>
+      <div className="container collection-hero-copy"><p className="eyebrow">THE BOREY WILLIAMS COLLECTION</p><h1>Homes with a sense<br /><em>of belonging.</em></h1><p>Seven individual designs, thoughtfully made for life in Phnom Penh.</p></div>
     </section>
     <section className="section villas-directory"><div className="container">
       <div className="directory-intro"><div><p className="eyebrow">FIND YOUR PLACE</p><h2>Explore the collection</h2></div><label className="villa-search"><span className="visually-hidden">Search villa models</span><input type="search" placeholder="Search villa names" value={query} onChange={(event) => setQuery(event.target.value)} /></label></div>

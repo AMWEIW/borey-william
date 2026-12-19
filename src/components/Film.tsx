@@ -69,7 +69,7 @@ export function Film({ onNavigate }: FilmProps) {
               </li>
               <li>
                 <span className="film-highlight-num">02</span>
-                <span>Full walkthroughs of all four villa designs</span>
+                <span>Full walkthroughs of all seven villa designs</span>
               </li>
               <li>
                 <span className="film-highlight-num">03</span>

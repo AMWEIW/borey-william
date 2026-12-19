@@ -81,13 +81,9 @@ function GalleryPanel({
               <div
                 className="placeholder gallery-img"
                 role="img"
-                aria-label={`Photo to come: ${placeholder}`}
+                aria-label="Floor plan image coming soon"
               >
-                <span>
-                  Photo to come
-                  <br />
-                  <code>{placeholder}</code>
-                </span>
+                <span>Floor plan image coming soon</span>
               </div>
             </li>
           </ul>

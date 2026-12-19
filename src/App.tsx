@@ -118,7 +118,7 @@ export default function App() {
       document.title = `${villa?.name ?? 'Villa'} | Borey Williams`;
     } else {
       document.title =
-        'Designed Villas in Phnom Penh from $224,000 | Borey Williams';
+        'Designed Villas in Phnom Penh from $91,500 | Borey Williams';
     }
   }, [route]);
 
@@ -245,7 +245,7 @@ export default function App() {
       {route === '/about' ? <AboutPage onNavigate={navigate} /> : route === '/contact' ? <ContactPage onNavigate={navigate} /> : route === '/location' ? <LocationPage onNavigate={navigate} /> : route === '/villas' ? (
         <VillasPage onNavigate={navigate} />
       ) : route.startsWith('/villas/') ? (
-        <VillaPage villaId={route.slice('/villas/'.length) as 'legacy' | 'sky' | 'oasis' | 'california'} onNavigate={navigate} onOpenLightbox={handleOpenLightbox} />
+        <VillaPage villaId={route.slice('/villas/'.length) as 'legacy' | 'sky' | 'oasis' | 'california' | 'regency' | 'berkshire' | 'jasmine'} onNavigate={navigate} onOpenLightbox={handleOpenLightbox} />
       ) : route === '/lifestyle' ? (
         <LifestylePage onNavigate={navigate} onOpenLightbox={handleOpenLightbox} />
       ) : route === '/ownership' ? (

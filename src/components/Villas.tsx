@@ -165,7 +165,7 @@ export function Villas({ onOpenLightbox, onNavigate }: VillasProps) {
           <p className="eyebrow villas-eyebrow">FIND YOUR HOME</p>
           <h2 className="section-title">THE VILLA COLLECTION</h2>
           <p className="lede villas-lede">
-            Explore four distinct designs, each a private home on its own lot.
+            Explore seven distinct designs, each a private home on its own lot.
             Prices are shown in US dollars.
           </p>
         </div>

@@ -12,7 +12,7 @@ import { VILLAS } from '../data/villas';
 
 interface RegisterProps {
   onSuccess: () => void;
-  onError?: () => void;
+  onError?: (info?: { isLimit?: boolean }) => void;
   onBack?: () => void;
   appointmentMode?: boolean;
   imageOverlay?: ReactNode;
@@ -187,10 +187,14 @@ export function Register({ onSuccess, onError, onBack, appointmentMode = false, 
       return;
     }
 
+    const selectedVillaName =
+      VILLAS.find((v) => v.id === villaInterest)?.name ||
+      villaInterest ||
+      'Not specified';
     const fullName = `${firstName.trim()} ${lastName.trim()}`.trim();
     const subjectParts = [appointmentMode ? 'Borey Williams Visit Request' : 'New Borey Williams Lead', fullName];
-    if (villaInterest) {
-      subjectParts.push(villaInterest);
+    if (selectedVillaName !== 'Not specified') {
+      subjectParts.push(selectedVillaName);
     }
 
     const payload: LeadEmailPayload = {
@@ -204,13 +208,13 @@ export function Register({ onSuccess, onError, onBack, appointmentMode = false, 
       email: email.trim(),
       dial_code: dialCode,
       phone: phone.trim(),
-      phone_full: phoneFull,
+      phone_full: phoneFull || phone.trim(),
       country,
       budget: budget || 'Not specified',
       purpose: purpose || 'Not specified',
       preferred_visit_date: preferredVisitDate || 'Not specified',
       consent: consent ? 'yes' : 'no',
-      villa_interest: villaInterest,
+      villa_interest: selectedVillaName,
       interest,
       variant: attribution.variant || '',
       utm_source: attribution.utm_source || '',
@@ -240,9 +244,14 @@ export function Register({ onSuccess, onError, onBack, appointmentMode = false, 
       onSuccess();
     } catch (err) {
       console.error(err);
+      const isLimit =
+        typeof err === 'object' &&
+        err !== null &&
+        'isLimit' in err &&
+        Boolean((err as { isLimit?: boolean }).isLimit);
       setIsSubmitting(false);
       setFormError(FORM_COPY.errors.generic);
-      onError?.();
+      onError?.({ isLimit });
     }
   };
 
@@ -292,7 +301,7 @@ export function Register({ onSuccess, onError, onBack, appointmentMode = false, 
               ref={formRef}
               className="form"
               data-min-seconds="4"
-              data-villas="legacy,sky,oasis,california"
+              data-villas="legacy,sky,oasis,california,regency,berkshire,jasmine"
               method="POST"
               name="bw-foreign-buyer"
               noValidate
